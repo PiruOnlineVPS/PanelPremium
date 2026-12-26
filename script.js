@@ -1,16 +1,146 @@
 const WHATSAPP = "5493844546841";
 
+const plans = [
+  { days: 7, prices: [3500, 6000, 8000, 10000] },
+  { days: 15, prices: [5000, 9000, 12000, 15000] },
+  { days: 30, prices: [6500, 12000, 16000, 20000] },
+  { days: 60, prices: [12000, 22000, 31000, 40000] }
+];
+
 const cart = {};
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const money = (value) =>
+const money = value =>
   "$" + value.toLocaleString("es-AR");
+
+let selectedDevices = {
+  7: 1,
+  15: 1,
+  30: 1,
+  60: 1
+};
 
 const drawer = $("cartDrawer");
 const backdrop = $("cartBackdrop");
 
-// ABRIR CARRITO
+// GENERAR PLANES
+
+function renderPlans() {
+  $("plansGrid").innerHTML = plans.map(plan => `
+    <article class="plan-card ${plan.days === 30 ? "featured" : ""} reveal"
+      data-days="${plan.days}">
+
+      ${plan.days === 30
+        ? '<div class="popular-tag">MÁS ELEGIDO</div>'
+        : ""}
+
+      <div class="plan-top">
+        <span class="plan-label">
+          ${plan.days === 30 ? "RECOMENDADO" :
+            plan.days === 60 ? "AHORRO" :
+            plan.days === 15 ? "PRÁCTICO" : "FLEXIBLE"}
+        </span>
+
+        <span class="plan-duration">
+          ${plan.days} <small>días</small>
+        </span>
+      </div>
+
+      <div class="plan-price" id="price-${plan.days}">
+        ${money(plan.prices[0])}
+      </div>
+
+      <p class="plan-description">
+        Elegí la cantidad de dispositivos.
+      </p>
+
+      <div class="device-title">DISPOSITIVOS</div>
+
+      <div class="device-options">
+        ${[1, 2, 3, 4].map(n => `
+          <button type="button"
+            class="device-option ${n === 1 ? "active" : ""}"
+            data-days="${plan.days}"
+            data-devices="${n}">
+            ${n}
+          </button>
+        `).join("")}
+      </div>
+
+      <button class="select-button"
+        type="button"
+        data-add="${plan.days}">
+        Agregar al carrito <span>＋</span>
+      </button>
+
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".device-option").forEach(button => {
+    button.addEventListener("click", () => {
+      const days = Number(button.dataset.days);
+      const devices = Number(button.dataset.devices);
+
+      selectedDevices[days] = devices;
+
+      const card = button.closest(".plan-card");
+
+      card.querySelectorAll(".device-option").forEach(option => {
+        option.classList.toggle(
+          "active",
+          Number(option.dataset.devices) === devices
+        );
+      });
+
+      const plan = plans.find(p => p.days === days);
+
+      $(`price-${days}`).textContent =
+        money(plan.prices[devices - 1]);
+    });
+  });
+
+  document.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", () => {
+      const days = Number(button.dataset.add);
+      const devices = selectedDevices[days];
+
+      const plan = plans.find(p => p.days === days);
+      const price = plan.prices[devices - 1];
+
+      const key = `${days}-${devices}`;
+
+      if (!cart[key]) {
+        cart[key] = {
+          days,
+          devices,
+          price,
+          qty: 0
+        };
+      }
+
+      cart[key].qty++;
+
+      button.innerHTML = 'Agregado <span>✓</span>';
+
+      setTimeout(() => {
+        button.innerHTML = 'Agregar al carrito <span>＋</span>';
+      }, 1000);
+
+      button.closest(".plan-card").classList.add("selected");
+
+      renderCart();
+
+      showToast(
+        `Plan de ${days} días agregado (${devices} dispositivo${devices > 1 ? "s" : ""})`
+      );
+    });
+  });
+
+  observeReveals();
+}
+
+// CARRITO
 
 function openCart() {
   drawer.classList.add("open");
@@ -18,8 +148,6 @@ function openCart() {
   drawer.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
-
-// CERRAR CARRITO
 
 function closeCart() {
   drawer.classList.remove("open");
@@ -32,28 +160,25 @@ $("openCart").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 backdrop.addEventListener("click", closeCart);
 
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeCart();
 });
 
 // ACTUALIZAR CARRITO
 
 function renderCart() {
-  const entries = Object.values(cart);
+  const entries = Object.entries(cart);
 
   const count = entries.reduce(
-    (s, p) => s + p.qty,
-    0
+    (sum, [, p]) => sum + p.qty, 0
   );
 
   const total = entries.reduce(
-    (s, p) => s + p.price * p.qty,
-    0
+    (sum, [, p]) => sum + p.price * p.qty, 0
   );
 
   $("cartCount").textContent = count;
   $("cartTotal").textContent = money(total);
-
   $("checkoutButton").disabled = count === 0;
 
   if (!entries.length) {
@@ -67,103 +192,59 @@ function renderCart() {
     return;
   }
 
-  $("cartItems").innerHTML = entries.map(p => `
+  $("cartItems").innerHTML = entries.map(([key, p]) => `
     <div class="cart-item">
       <div>
         <strong>Plan de ${p.days} días</strong>
-        <small>${money(p.price)} por unidad</small>
+        <small>${p.devices} dispositivo${p.devices > 1 ? "s" : ""} · ${money(p.price)}</small>
+        <small>Subtotal: ${money(p.price * p.qty)}</small>
       </div>
 
       <div class="item-controls">
-        <button data-action="minus" data-days="${p.days}">−</button>
+        <button data-action="minus" data-key="${key}">−</button>
         <span>${p.qty}</span>
-        <button data-action="plus" data-days="${p.days}">+</button>
+        <button data-action="plus" data-key="${key}">+</button>
       </div>
     </div>
   `).join("");
 }
 
-// AGREGAR PLANES
-
-document.querySelectorAll(".plan-card").forEach(card => {
-
-  card.querySelector(".select-button")
-    .addEventListener("click", () => {
-
-      const days = Number(card.dataset.days);
-      const price = Number(card.dataset.price);
-
-      if (!cart[days]) {
-        cart[days] = {
-          days,
-          price,
-          qty: 0
-        };
-      }
-
-      cart[days].qty++;
-
-      card.classList.add("selected");
-
-      card.querySelector(".select-button").innerHTML =
-        'Agregado <span>✓</span>';
-
-      setTimeout(() => {
-        card.querySelector(".select-button").innerHTML =
-          'Agregar al carrito <span>＋</span>';
-      }, 1100);
-
-      renderCart();
-
-      showToast(
-        `Plan de ${days} días agregado al carrito`
-      );
-    });
-
-});
-
-// SUMAR Y RESTAR CANTIDADES
+// SUMAR Y RESTAR
 
 $("cartItems").addEventListener("click", e => {
+  const button = e.target.closest("[data-action]");
+  if (!button) return;
 
-  const btn = e.target.closest("button[data-action]");
+  const key = button.dataset.key;
 
-  if (!btn) return;
+  if (!cart[key]) return;
 
-  const days = Number(btn.dataset.days);
-  const item = cart[days];
-
-  if (!item) return;
-
-  if (btn.dataset.action === "plus") {
-    item.qty++;
+  if (button.dataset.action === "plus") {
+    cart[key].qty++;
   } else {
-    item.qty--;
+    cart[key].qty--;
   }
 
-  if (item.qty <= 0) {
-    delete cart[days];
+  if (cart[key].qty <= 0) {
+    delete cart[key];
   }
 
   renderCart();
-
 });
 
-// FINALIZAR PEDIDO POR WHATSAPP
+// PEDIDO POR WHATSAPP
 
 $("checkoutButton").addEventListener("click", () => {
-
   const entries = Object.values(cart);
 
   if (!entries.length) return;
 
   const total = entries.reduce(
-    (s, p) => s + p.price * p.qty,
-    0
+    (sum, p) => sum + p.price * p.qty, 0
   );
 
   const lines = entries.map(p =>
-    `• ${p.qty} x plan de ${p.days} días: ${money(p.price * p.qty)}`
+    `• ${p.qty} x ${p.days} días - ${p.devices} dispositivo(s): ${money(p.price * p.qty)}`
   );
 
   const message = `
@@ -178,20 +259,16 @@ Total: ${money(total)}
 
   window.open(
     `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,
-    "_blank",
-    "noopener"
+    "_blank"
   );
-
 });
 
-// NOTIFICACIÓN
+// NOTIFICACIONES
 
 let toastTimer;
 
 function showToast(message) {
-
   $("toast").textContent = message;
-
   $("toast").classList.add("show");
 
   clearTimeout(toastTimer);
@@ -199,33 +276,36 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     $("toast").classList.remove("show");
   }, 2200);
-
 }
 
 // ANIMACIONES AL DESPLAZARSE
 
-const observer = new IntersectionObserver(items => {
+let observer;
 
-  items.forEach(item => {
+function observeReveals() {
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(el =>
+      el.classList.add("visible")
+    );
+    return;
+  }
 
-    if (item.isIntersecting) {
+  if (observer) observer.disconnect();
 
-      item.target.classList.add("visible");
+  observer = new IntersectionObserver(items => {
+    items.forEach(item => {
+      if (item.isIntersecting) {
+        item.target.classList.add("visible");
+        observer.unobserve(item.target);
+      }
+    });
+  }, { threshold: 0.08 });
 
-      observer.unobserve(item.target);
+  document.querySelectorAll(".reveal:not(.visible)")
+    .forEach(el => observer.observe(el));
+}
 
-    }
+// INICIAR
 
-  });
-
-}, {
-  threshold: 0.12
-});
-
-document.querySelectorAll(".reveal").forEach(el => {
-  observer.observe(el);
-});
-
-// INICIALIZAR
-
+renderPlans();
 renderCart();
