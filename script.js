@@ -1,4 +1,4 @@
-// PIRUNET VPS — PLANES, PRECIOS Y PEDIDO
+// PIRUNET VPS — PRECIOS Y CARRITO
 
 const prices = {
   1: { 7: 3500, 15: 5000, 30: 6500, 60: 12000 },
@@ -7,78 +7,148 @@ const prices = {
   4: { 7: 10000, 15: 15000, 30: 20000, 60: 40000 }
 };
 
-const money = value =>
-  '$' + value.toLocaleString('es-AR');
+const cart = [];
+
+const money = amount =>
+  '$' + amount.toLocaleString('es-AR');
 
 const deviceSelect = document.getElementById('devices');
 const cards = document.querySelectorAll('.plan-card');
-const modal = document.getElementById('checkoutModal');
-const whatsappOrder = document.getElementById('whatsappOrder');
+const drawer = document.getElementById('cartDrawer');
+const backdrop = document.getElementById('drawerBackdrop');
 
 document.getElementById('year').textContent =
   new Date().getFullYear();
 
 function updatePrices() {
-  const count = Number(deviceSelect.value);
+  const devices = Number(deviceSelect.value);
 
   cards.forEach(card => {
     const days = Number(card.dataset.days);
 
     card.querySelector('[data-price]').textContent =
-      money(prices[count][days]);
+      money(prices[devices][days]);
   });
 }
 
 deviceSelect.addEventListener('change', updatePrices);
 
-cards.forEach(card => {
-  card.querySelector('.choose-btn').addEventListener('click', () => {
-    const days = Number(card.dataset.days);
-    const count = Number(deviceSelect.value);
-    const price = prices[count][days];
+function addToCart(days) {
+  const devices = Number(deviceSelect.value);
+  const price = prices[devices][days];
 
-    document.getElementById('summaryPlan').textContent =
-      `${days} días`;
+  const existing = cart.find(item =>
+    item.days === days && item.devices === devices
+  );
 
-    document.getElementById('summaryDevices').textContent =
-      `${count} ${count === 1 ? 'dispositivo' : 'dispositivos'}`;
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      days,
+      devices,
+      price,
+      quantity: 1
+    });
+  }
 
-    document.getElementById('summaryPrice').textContent =
-      money(price);
+  renderCart();
+  openCart();
+}
 
-    const message =
-      `Hola, quiero contratar PiruNet VPS.%0A` +
-      `Plan: ${days} días.%0A` +
-      `Dispositivos: ${count}.%0A` +
-      `Total: ${money(price)}.%0A` +
-      `Adjunto mi comprobante de pago.`;
+function renderCart() {
+  const itemsContainer = document.getElementById('cartItems');
 
-    whatsappOrder.href =
-      `https://wa.me/5493844546841?text=${message}`;
+  const count = cart.reduce(
+    (sum, item) => sum + item.quantity, 0
+  );
 
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = money(total);
+
+  if (cart.length === 0) {
+    itemsContainer.innerHTML = `
+      <div class="cart-empty">
+        <span>🛒</span>
+        <b>Tu carrito está vacío</b>
+        <small>Agregá un plan para continuar.</small>
+      </div>
+    `;
+
+    document.getElementById('sendOrder').href = '#';
+    return;
+  }
+
+  itemsContainer.innerHTML = cart.map((item, index) => `
+    <div class="cart-row">
+      <div>
+        <strong>Plan de ${item.days} días</strong>
+        <small>
+          ${item.devices} ${item.devices === 1 ? 'dispositivo' : 'dispositivos'}
+          · Cantidad: ${item.quantity}
+        </small>
+        <button class="remove-item" type="button" data-remove="${index}">
+          Eliminar
+        </button>
+      </div>
+      <div class="cart-row-price">
+        ${money(item.price * item.quantity)}
+      </div>
+    </div>
+  `).join('');
+
+  itemsContainer.querySelectorAll('[data-remove]').forEach(button => {
+    button.addEventListener('click', () => {
+      cart.splice(Number(button.dataset.remove), 1);
+      renderCart();
+    });
   });
-});
 
-function closeModal() {
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
+  const orderLines = cart.map(item =>
+    `Plan ${item.days} días | ${item.devices} dispositivo(s) | Cantidad ${item.quantity} | ${money(item.price * item.quantity)}`
+  );
+
+  const message =
+    `Hola, quiero contratar PiruNet VPS:%0A` +
+    `${encodeURIComponent(orderLines.join('\n'))}` +
+    `%0ATotal: ${money(total)}.%0A` +
+    `Adjunto mi comprobante.`;
+
+  document.getElementById('sendOrder').href =
+    `https://wa.me/5493844546841?text=${message}`;
+}
+
+function openCart() {
+  drawer.classList.add('open');
+  backdrop.classList.add('show');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  drawer.classList.remove('open');
+  backdrop.classList.remove('show');
+  drawer.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 }
 
-modal.querySelectorAll('[data-close]').forEach(element => {
-  element.addEventListener('click', closeModal);
+cards.forEach(card => {
+  card.querySelector('.add-cart').addEventListener('click', () => {
+    addToCart(Number(card.dataset.days));
+  });
 });
 
+document.getElementById('openCart').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', closeCart);
+backdrop.addEventListener('click', closeCart);
+
 document.addEventListener('keydown', event => {
-  if (
-    event.key === 'Escape' &&
-    modal.classList.contains('open')
-  ) {
-    closeModal();
-  }
+  if (event.key === 'Escape') closeCart();
 });
 
 updatePrices();
+renderCart();
