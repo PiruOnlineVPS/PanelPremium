@@ -1,234 +1,315 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06101f">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050b16">
   <meta name="description" content="Internet ilimitado para Personal con PiruNet VPS.">
+  <meta name="mobile-web-app-capable" content="yes">
+
   <title>PiruNet | Internet ilimitado Personal</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+<!-- FONDO -->
 
 <div class="ambient ambient-one"></div>
 <div class="ambient ambient-two"></div>
 
+<!-- ENCABEZADO -->
+
 <header class="topbar">
+
   <a class="brand" href="#">
     <span class="brand-mark">P</span>
     <span>Piru<span class="brand-blue">Net</span></span>
   </a>
 
   <div class="header-actions">
-    <span class="network-pill"><i></i> PERSONAL</span>
-    <button class="cart-button" id="openCart">
+
+    <span class="network-pill">
+      <i></i> PERSONAL
+    </span>
+
+    <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrito">
+
       <svg viewBox="0 0 24 24">
         <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/>
         <circle cx="10" cy="20" r="1.2"/>
         <circle cx="18" cy="20" r="1.2"/>
       </svg>
+
       <span>Carrito</span>
       <b id="cartCount">0</b>
+
     </button>
+
   </div>
+
 </header>
+
+<!-- CONTENIDO PRINCIPAL -->
 
 <main>
 
-<section class="hero">
-  <div class="hero-copy reveal">
-    <div class="eyebrow">
-      <span class="pulse"></span>
-      CONEXIÓN PARA PERSONAL
+  <!-- PRESENTACIÓN -->
+
+  <section class="hero">
+
+    <div class="hero-copy reveal">
+
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        CONEXIÓN PARA PERSONAL
+      </div>
+
+      <h1>
+        Tu internet.<br>
+        <span>Sin límites.</span>
+      </h1>
+
+      <p class="hero-text">
+        Elegí tu plan de PiruNet VPS y disfrutá de internet ilimitado para Personal.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a class="button button-primary" href="#planes">
+          Ver planes <span>↘</span>
+        </a>
+
+        <a class="button button-ghost"
+           href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20solicitar%20una%20prueba%20gratis%20de%20PiruNet."
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Pedir prueba gratis
+
+        </a>
+
+      </div>
+
+      <div class="trust-line">
+        <span>✓</span>
+        Prueba gratuita de 2 horas · Atención por WhatsApp
+      </div>
+
     </div>
 
-    <h1>Tu internet.<br><span>Sin límites.</span></h1>
+  </section>
 
-    <p class="hero-text">
-      Elegí tu plan de PiruNet VPS y disfrutá de internet ilimitado para Personal.
+  <!-- DESCARGAR APLICACIÓN -->
+
+  <section class="download-section reveal" id="descargar">
+
+    <div class="download-icon">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>
+      </svg>
+
+    </div>
+
+    <div class="download-copy">
+
+      <span class="section-kicker">PRIMER PASO</span>
+
+      <h2>Descargá la aplicación</h2>
+
+      <p>
+        Instalá PiruNet VPS en tu dispositivo para comenzar.
+      </p>
+
+    </div>
+
+    <a class="button button-primary download-button"
+       href="https://apk.dtunnel.com.br/PiruNet_VPS_5.0.0.apk"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      Descargar app <span>↓</span>
+
+    </a>
+
+  </section>
+
+  <!-- PRUEBA GRATIS -->
+
+  <section class="trial-section reveal">
+
+    <div>
+
+      <span class="section-kicker">
+        ¿QUERÉS PROBAR ANTES?
+      </span>
+
+      <h2>Probalo gratis durante 2 horas.</h2>
+
+      <p>
+        Escribinos por WhatsApp y te ayudamos a comenzar.
+      </p>
+
+    </div>
+
+    <a class="button button-whatsapp"
+       href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20solicitar%20una%20prueba%20gratis%20de%20PiruNet."
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <span class="whatsapp-symbol">◉</span>
+      Solicitar prueba
+
+    </a>
+
+  </section>
+
+  <!-- PLANES -->
+
+  <section class="plans-section" id="planes">
+
+    <div class="section-heading reveal">
+
+      <span class="section-kicker">
+        ELEGÍ TU DURACIÓN
+      </span>
+
+      <h2>Encontrá tu plan ideal</h2>
+
+      <p>
+        Seleccioná la duración y cantidad de dispositivos.
+      </p>
+
+    </div>
+
+    <!-- LOS PLANES SE GENERAN DESDE SCRIPT.JS -->
+
+    <div class="plans-grid" id="plansGrid"></div>
+
+    <p class="plans-note">
+      Precios expresados en pesos argentinos · Elegí entre 1 y 4 dispositivos.
     </p>
 
-    <div class="hero-buttons">
-      <a class="button button-primary" href="#planes">
-        Ver planes <span>↘</span>
-      </a>
+  </section>
 
-      <a class="button button-ghost"
-         href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20solicitar%20una%20prueba%20gratis%20de%20PiruNet."
-         target="_blank">
-        Pedir prueba gratis
-      </a>
+  <!-- CONTACTO -->
+
+  <section class="bottom-cta reveal">
+
+    <div>
+
+      <span class="section-kicker">
+        ¿TENÉS DUDAS?
+      </span>
+
+      <h2>Estamos para ayudarte.</h2>
+
+      <p>
+        Consultanos por WhatsApp antes de elegir tu plan.
+      </p>
+
     </div>
 
-    <div class="trust-line">
-      <span>✓</span> Prueba gratuita de 2 horas · Atención por WhatsApp
-    </div>
-  </div>
+    <a class="button button-ghost"
+       href="https://wa.me/5493844546841"
+       target="_blank"
+       rel="noopener noreferrer">
 
-<section class="download-section reveal" id="descargar">
-  <div class="download-icon">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>
-    </svg>
-  </div>
+      Hablar por WhatsApp ↗
 
-  <div class="download-copy">
-    <span class="section-kicker">PRIMER PASO</span>
-    <h2>Descargá la aplicación</h2>
-    <p>Instalá PiruNet VPS en tu dispositivo para comenzar.</p>
-  </div>
+    </a>
 
-  <a class="button button-primary download-button"
-     href="https://apk.dtunnel.com.br/PiruNet_VPS_5.0.0.apk"
-     target="_blank">
-    Descargar app <span>↓</span>
-  </a>
-</section>
-
-<section class="trial-section reveal">
-  <div>
-    <span class="section-kicker">¿QUERÉS PROBAR ANTES?</span>
-    <h2>Probalo gratis durante 2 horas.</h2>
-    <p>Escribinos por WhatsApp y te ayudamos a comenzar.</p>
-  </div>
-
-  <a class="button button-whatsapp"
-     href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20solicitar%20una%20prueba%20gratis%20de%20PiruNet."
-     target="_blank">
-    <span class="whatsapp-symbol">◉</span>
-    Solicitar prueba
-  </a>
-</section>
-
-<section class="plans-section" id="planes">
-
-  <div class="section-heading reveal">
-    <span class="section-kicker">ELEGÍ TU DURACIÓN</span>
-    <h2>Encontrá tu plan ideal</h2>
-    <p>Seleccioná el plan que prefieras y agregalo al carrito.</p>
-  </div>
-
-  
-<div class="plans-grid" id="plansGrid"></div>
-
-    <article class="plan-card reveal" data-days="7" data-price="3500">
-      <div class="plan-top">
-        <span class="plan-label">FLEXIBLE</span>
-        <span class="plan-duration">7 <small>días</small></span>
-      </div>
-      <div class="plan-price">$3.500</div>
-      <p class="plan-description">Ideal para probar y disfrutar.</p>
-      <button class="select-button" type="button">
-        Agregar al carrito <span>＋</span>
-      </button>
-    </article>
-
-    <article class="plan-card reveal" data-days="15" data-price="5000">
-      <div class="plan-top">
-        <span class="plan-label">PRÁCTICO</span>
-        <span class="plan-duration">15 <small>días</small></span>
-      </div>
-      <div class="plan-price">$5.000</div>
-      <p class="plan-description">Más días para seguir conectado.</p>
-      <button class="select-button" type="button">
-        Agregar al carrito <span>＋</span>
-      </button>
-    </article>
-
-    <article class="plan-card featured reveal" data-days="30" data-price="6500">
-      <div class="popular-tag">MÁS ELEGIDO</div>
-      <div class="plan-top">
-        <span class="plan-label">RECOMENDADO</span>
-        <span class="plan-duration">30 <small>días</small></span>
-      </div>
-      <div class="plan-price">$6.500</div>
-      <p class="plan-description">Un mes completo de conexión.</p>
-      <button class="select-button" type="button">
-        Agregar al carrito <span>＋</span>
-      </button>
-    </article>
-
-    <article class="plan-card reveal" data-days="60" data-price="12000">
-      <div class="plan-top">
-        <span class="plan-label">AHORRO</span>
-        <span class="plan-duration">60 <small>días</small></span>
-      </div>
-      <div class="plan-price">$12.000</div>
-      <p class="plan-description">Tu plan para estar conectado más tiempo.</p>
-      <button class="select-button" type="button">
-        Agregar al carrito <span>＋</span>
-      </button>
-    </article>
-
-  </div>
-
-  <p class="plans-note">
-    Precios expresados en pesos argentinos · Planes para 1 dispositivo.
-  </p>
-</section>
-
-<section class="bottom-cta reveal">
-  <div>
-    <span class="section-kicker">¿TENÉS DUDAS?</span>
-    <h2>Estamos para ayudarte.</h2>
-    <p>Consultanos por WhatsApp antes de elegir tu plan.</p>
-  </div>
-
-  <a class="button button-ghost"
-     href="https://wa.me/5493844546841"
-     target="_blank">
-    Hablar por WhatsApp ↗
-  </a>
-</section>
+  </section>
 
 </main>
 
+<!-- PIE DE PÁGINA -->
+
 <footer>
+
   <a class="brand" href="#">
     <span class="brand-mark">P</span>
     <span>Piru<span class="brand-blue">Net</span></span>
   </a>
-  <span>© 2026 PiruNet VPS. Todos los derechos reservados.</span>
+
+  <span>
+    © 2026 PiruNet VPS. Todos los derechos reservados.
+  </span>
+
 </footer>
+
+<!-- FONDO DEL CARRITO -->
 
 <div class="cart-backdrop" id="cartBackdrop"></div>
 
+<!-- CARRITO -->
+
 <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+
   <div class="cart-header">
+
     <div>
       <span class="section-kicker">TU PEDIDO</span>
       <h2>Carrito</h2>
     </div>
-    <button class="close-cart" id="closeCart">×</button>
+
+    <button class="close-cart"
+            id="closeCart"
+            type="button"
+            aria-label="Cerrar carrito">
+      ×
+    </button>
+
   </div>
 
   <div class="cart-items" id="cartItems">
+
     <div class="empty-cart">
       <span>🛒</span>
       <h3>Tu carrito está vacío</h3>
       <p>Elegí uno de nuestros planes para continuar.</p>
     </div>
+
   </div>
 
   <div class="cart-footer">
+
     <div class="total-row">
       <span>Total</span>
       <strong id="cartTotal">$0</strong>
     </div>
 
-    <button class="checkout-button" id="checkoutButton" disabled>
+    <button class="checkout-button"
+            id="checkoutButton"
+            type="button"
+            disabled>
+
       Continuar por WhatsApp ↗
+
     </button>
 
-    <small>Revisá tu pedido antes de enviarlo.</small>
+    <small>
+      Revisá tu pedido antes de enviarlo.
+    </small>
+
   </div>
+
 </aside>
 
-<div class="toast" id="toast" role="status"></div>
+<!-- NOTIFICACIONES -->
 
-<script src="script.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js" defer></script>
+
 </body>
 </html>
