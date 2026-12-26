@@ -1,171 +1,148 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07111f">
-<title>PiruNet VPS | Planes</title>
-<style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#10243a;--blue:#168cff;--cyan:#39d5f2;--text:#f4f8ff;--muted:#91a5bd;--line:#263b50}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(700px 350px at 50% 0,#12345a,var(--bg) 70%);color:var(--text);font:15px/1.5 system-ui,Arial;overflow-x:hidden}
-.wrap{width:min(100% - 28px,1080px);margin:auto}
-header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:19px;font-weight:850}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
-.status{font-size:11px;color:#a8f0d0}
-.hero{text-align:center;padding:55px 0 35px}
-.tag{color:#81d5ff;font-size:11px;font-weight:800;letter-spacing:2px}
-h1{font-size:clamp(34px,6vw,55px);line-height:1.1;margin:15px 0}
-h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);max-width:480px;margin:auto}
-.head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px}
-h2{font-size:20px;margin:0}
-.hint{font-size:11px;color:var(--muted)}
-.device{background:#10243a;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.device strong{display:block}
-.device small{color:var(--muted);font-size:11px}
-.options{display:flex;gap:5px;background:#071321;padding:4px;border-radius:10px}
-.options button{border:0;background:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer}
-.options button.active{background:var(--blue);color:white}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.plan{position:relative;background:linear-gradient(150deg,#142c46,#0b1929);border:1px solid var(--line);border-radius:18px;padding:18px 14px}
-.plan.featured{border-color:var(--blue);box-shadow:0 10px 35px #087cff20}
-.popular{position:absolute;right:10px;top:10px;background:#123e60;color:#8fdcff;padding:4px 7px;border-radius:20px;font-size:8px;font-weight:bold}
-.label{font-size:10px;color:var(--muted);letter-spacing:1.5px}
-.duration{font-size:25px;font-weight:850;margin:7px 0}
-.duration small{font-size:12px;color:var(--muted)}
-.price{font-size:28px;font-weight:850;letter-spacing:-1px;margin-top:12px}
-.description{font-size:11px;color:var(--muted);min-height:18px}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-.devices{font-size:11px;color:#c5d5e5}
-.choose{width:100%;margin-top:14px;padding:11px 5px;border:1px solid var(--blue);border-radius:10px;background:#0b3152;color:white;font-weight:800;cursor:pointer}
-.featured .choose{background:var(--blue)}
-.note{font-size:11px;color:var(--muted);margin:12px 0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:35px 0}
-.step{padding:15px;background:#10243a;border:1px solid var(--line);border-radius:14px;font-size:12px}
-.step strong{display:block;margin-bottom:4px}
-.step span{color:var(--muted)}
-.download{padding:18px;background:#10243a;border:1px solid var(--line);border-radius:15px;margin-bottom:30px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.download small{display:block;color:var(--muted);font-size:11px}
-.download a{color:#8edbff;font-size:12px;font-weight:bold}
-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
-.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:5;place-items:center;padding:15px}
-.modal-bg.show{display:grid}
-.modal{width:min(100%,380px);padding:22px;background:#10243a;border:1px solid var(--line);border-radius:18px}
-.modal h3{margin:0 0 5px}
-.modal p{color:var(--muted);font-size:12px}
-.summary{background:#071321;border-radius:12px;padding:13px;margin:16px 0}
-.summary div{display:flex;justify-content:space-between;margin:6px 0;font-size:12px}
-.action{width:100%;padding:12px;border:0;border-radius:10px;background:var(--blue);color:white;font-weight:bold;margin-top:8px;cursor:pointer}
-.back{background:#1b3047}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:40px 0 25px}}
-@media(max-width:430px){.wrap{width:calc(100% - 22px)}.device{align-items:flex-start;flex-direction:column}.options{width:100%}.options button{flex:1;padding:9px 5px}.grid{gap:9px}.plan{padding:15px 10px}.duration{font-size:22px}.price{font-size:24px}.popular{font-size:7px}.steps{grid-template-columns:1fr}.download,footer{align-items:flex-start;flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="PiruNet VPS. Internet ilimitado para Personal. Elegí tu plan y conectate.">
+  <title>PiruNet VPS | Internet ilimitado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<header class="wrap">
-<div class="brand">✦ PiruNet VPS<small>INTERNET PARA PERSONAL</small></div>
-<div class="status">● Atención por WhatsApp</div>
-</header>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-<main class="wrap">
-<section class="hero">
-<div class="tag">PLANES DISPONIBLES</div>
-<h1>Conectate con <span>PiruNet.</span></h1>
-<p>Elegí tu plan y la cantidad de dispositivos. Consultá y contratá fácilmente.</p>
-</section>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">P</span>
+      <span>Piru<span class="brand-light">Net</span><small>VPS PREMIUM</small></span>
+    </a>
+    <a class="top-contact" href="https://wa.me/5493844546841" target="_blank" rel="noopener">
+      <span class="status-dot"></span> Atención por WhatsApp
+    </a>
+  </header>
 
-<div class="head"><h2>Elegí tu plan</h2><span class="hint">Precios en pesos argentinos</span></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CONEXIÓN PARA PERSONAL</div>
+        <h1>Tu internet.<br><span>Sin límites.</span></h1>
+        <p>Elegí el plan que necesitás y empezá a disfrutar.</p>
+        <a class="hero-link" href="#planes">Ver planes <span>↓</span></a>
+      </div>
 
-<section class="device">
-<div><strong>Dispositivos</strong><small>Seleccioná la cantidad</small></div>
-<div class="options">
-<button class="active" data-devices="1">1</button>
-<button data-devices="2">2</button>
-<button data-devices="3">3</button>
-<button data-devices="4">4</button>
-</div>
-</section>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="core"><span>PN</span><i></i></div>
+        <div class="float-chip chip-top">VPS <b>PREMIUM</b></div>
+        <div class="float-chip chip-bottom"><span class="pulse"></span> CONECTADO</div>
+      </div>
+    </section>
 
-<section class="grid" id="plans"></section>
-<p class="note">Servicio para Personal. Consultá las condiciones de compatibilidad antes de contratar.</p>
+    <section class="plans-section" id="planes">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">PLANES DISPONIBLES</div>
+          <h2>Elegí tu plan</h2>
+        </div>
+        <div class="device-picker">
+          <label for="devices">Dispositivos</label>
+          <select id="devices">
+            <option value="1">1 dispositivo</option>
+            <option value="2">2 dispositivos</option>
+            <option value="3">3 dispositivos</option>
+            <option value="4">4 dispositivos</option>
+          </select>
+        </div>
+      </div>
 
-<section class="steps">
-<div class="step"><strong>01 · Elegí</strong><span>Seleccioná tu plan.</span></div>
-<div class="step"><strong>02 · Pagá</strong><span>Continuá por Mercado Pago.</span></div>
-<div class="step"><strong>03 · Confirmá</strong><span>Enviá tu comprobante.</span></div>
-</section>
+      <div class="plan-grid" id="planGrid">
+        <article class="plan-card" data-days="7">
+          <div class="plan-top"><span class="plan-duration">7 días</span><span class="plan-label">SEMANAL</span></div>
+          <div class="plan-price" data-price>$3.500</div>
+          <div class="plan-note">Acceso por 7 días</div>
+          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+        </article>
 
-<section class="download">
-<div><strong>¿Ya tenés tu cuenta?</strong><small>Descargá la aplicación PiruNet VPS.</small></div>
-<a href="https://apk.dtunnel.com.br/PiruNet_VPS_5.0.0.apk">DESCARGAR APP ↗</a>
-</section>
-</main>
+        <article class="plan-card" data-days="15">
+          <div class="plan-top"><span class="plan-duration">15 días</span><span class="plan-label">QUINCENAL</span></div>
+          <div class="plan-price" data-price>$5.000</div>
+          <div class="plan-note">Acceso por 15 días</div>
+          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+        </article>
 
-<footer class="wrap"><span>© 2026 PiruNet VPS</span><span>Atención por WhatsApp</span></footer>
+        <article class="plan-card featured" data-days="30">
+          <div class="popular">MÁS ELEGIDO</div>
+          <div class="plan-top"><span class="plan-duration">30 días</span><span class="plan-label">MENSUAL</span></div>
+          <div class="plan-price" data-price>$6.500</div>
+          <div class="plan-note">Acceso por 30 días</div>
+          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+        </article>
 
-<div class="modal-bg" id="modal">
-<div class="modal">
-<h3>Tu plan seleccionado</h3>
-<p>Revisá los datos antes de continuar.</p>
-<div class="summary" id="summary"></div>
-<button class="action" id="pay">Continuar a Mercado Pago</button>
-<button class="action" id="report">Informar pago por WhatsApp</button>
-<button class="action back" id="close">Volver</button>
-</div>
-</div>
+        <article class="plan-card" data-days="60">
+          <div class="plan-top"><span class="plan-duration">60 días</span><span class="plan-label">BIMESTRAL</span></div>
+          <div class="plan-price" data-price>$12.000</div>
+          <div class="plan-note">Acceso por 60 días</div>
+          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+        </article>
+      </div>
+      <p class="price-footnote">Precios en pesos argentinos · Elegí la cantidad de dispositivos.</p>
+    </section>
 
-<script>
-const prices={
-1:{7:3500,15:5000,30:6500,60:12000},
-2:{7:6000,15:9000,30:12000,60:22000},
-3:{7:8000,15:12000,30:16000,60:31000},
-4:{7:10000,15:15000,30:20000,60:40000}
-};
-let devices=1,selected=null;
-const plans=document.getElementById('plans');
-const modal=document.getElementById('modal');
-const money=n=>'$'+n.toLocaleString('es-AR');
+    <section class="steps">
+      <div class="step"><span>01</span><div><b>Elegí tu plan</b><small>Seleccioná duración y dispositivos.</small></div></div>
+      <div class="step"><span>02</span><div><b>Realizá el pago</b><small>Pagá de forma simple y segura.</small></div></div>
+      <div class="step"><span>03</span><div><b>Activá tu acceso</b><small>Enviá el comprobante por WhatsApp.</small></div></div>
+    </section>
 
-function render(){
-plans.innerHTML=[7,15,30,60].map(days=>`
-<article class="plan ${days===30?'featured':''}">
-${days===30?'<span class="popular">MÁS ELEGIDO</span>':''}
-<div class="label">PLAN</div>
-<div class="duration">${days} <small>días</small></div>
-<div class="price">${money(prices[devices][days])}</div>
-<div class="description">${days===30?'Un mes de servicio':days===60?'Dos meses de servicio':'Plan por '+days+' días'}</div>
-<hr>
-<div class="devices">${devices} ${devices===1?'dispositivo':'dispositivos'} incluidos</div>
-<button class="choose" data-days="${days}">Elegir plan</button>
-</article>`).join('');
-plans.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>openPlan(+b.dataset.days));
-}
+    <section class="download-card">
+      <div class="download-icon">↓</div>
+      <div class="download-copy">
+        <span class="eyebrow">APP PIRUNET</span>
+        <h2>Todo listo para conectarte.</h2>
+        <p>Descargá la aplicación y preparate para comenzar.</p>
+      </div>
+      <a class="download-btn" href="https://apk.dtunnel.com.br/PiruNet_VPS_5.0.0.apk" target="_blank" rel="noopener">
+        Descargar app <span>↗</span>
+      </a>
+    </section>
+  </main>
 
-function openPlan(days){
-selected={days,devices,price:prices[devices][days]};
-document.getElementById('summary').innerHTML=`
-<div><span>Duración</span><strong>${days} días</strong></div>
-<div><span>Dispositivos</span><strong>${devices}</strong></div>
-<div><span>Total</span><strong>${money(selected.price)}</strong></div>`;
-modal.classList.add('show');
-}
+  <footer>
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark">P</span>
+      <span>Piru<span class="brand-light">Net</span><small>VPS PREMIUM</small></span>
+    </a>
+    <span>© <span id="year"></span> PiruNet VPS</span>
+    <a href="https://wa.me/5493844546841" target="_blank" rel="noopener">Soporte</a>
+  </footer>
 
-document.querySelectorAll('[data-devices]').forEach(b=>b.onclick=()=>{
-devices=+b.dataset.devices;
-document.querySelectorAll('[data-devices]').forEach(x=>x.classList.toggle('active',x===b));
-render();
-});
-document.getElementById('close').onclick=()=>modal.classList.remove('show');
-modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
-document.getElementById('pay').onclick=()=>window.open('https://link.mercadopago.com.ar/pirunet','_blank');
-document.getElementById('report').onclick=()=>{
-if(!selected)return;
-const msg=`Hola, quiero informar mi pago de PiruNet VPS. Plan: ${selected.days} días. Dispositivos: ${selected.devices}. Importe: ${money(selected.price)}. Adjunto comprobante.`;
-window.open('https://wa.me/5493844546841?text='+encodeURIComponent(msg),'_blank');
-};
-render();
-</script>
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close>×</button>
+      <div class="eyebrow">CONFIRMÁ TU ELECCIÓN</div>
+      <h2 id="modalTitle">Tu plan está listo</h2>
+
+      <div class="order-summary">
+        <div><span>Plan</span><b id="summaryPlan">30 días</b></div>
+        <div><span>Dispositivos</span><b id="summaryDevices">1</b></div>
+        <div class="summary-total"><span>Total</span><strong id="summaryPrice">$6.500</strong></div>
+      </div>
+
+      <a class="pay-btn" href="https://link.mercadopago.com.ar/pirunet" target="_blank" rel="noopener">
+        Pagar con Mercado Pago <span>↗</span>
+      </a>
+      <a class="whatsapp-btn" id="whatsappOrder" href="#" target="_blank" rel="noopener">
+        Enviar comprobante por WhatsApp
+      </a>
+      <p class="modal-help">Después del pago, enviá tu comprobante para verificar y activar el servicio.</p>
+    </div>
+  </div>
 </body>
 </html>
