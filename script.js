@@ -63,7 +63,7 @@ function mostrarPlanes() {
 
   const contenedor = document.getElementById("plansGrid");
 
-  const duraciones = [7, 15, 30];
+  const duraciones = [7, 15, 30, 60];
 
   contenedor.innerHTML = "";
 
