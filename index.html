@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050b16">
-  <meta name="description" content="PiruNet VPS. Internet ilimitado para Personal. Elegí tu plan y conectate.">
-  <title>PiruNet VPS | Internet ilimitado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d18">
+  <meta name="description" content="PiruNet VPS: internet ilimitado para Personal.">
+  <title>PiruNet VPS | Conectate sin límites</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,44 +13,58 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>Piru<span class="brand-light">Net</span><small>VPS PREMIUM</small></span>
+  <header class="header">
+    <a class="logo" href="#">
+      <span class="logo-icon">P</span>
+      <span>Piru<span>Net</span><small>VPS PREMIUM</small></span>
     </a>
-    <a class="top-contact" href="https://wa.me/5493844546841" target="_blank" rel="noopener">
-      <span class="status-dot"></span> Atención por WhatsApp
-    </a>
+    <div class="header-actions">
+      <a class="support-link" href="https://wa.me/5493844546841" target="_blank">Soporte</a>
+      <button class="cart-trigger" id="openCart" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 3h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 7H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+        <span>Carrito</span><b id="cartCount">0</b>
+      </button>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span> CONEXIÓN PARA PERSONAL</div>
-        <h1>Tu internet.<br><span>Sin límites.</span></h1>
-        <p>Elegí el plan que necesitás y empezá a disfrutar.</p>
-        <a class="hero-link" href="#planes">Ver planes <span>↓</span></a>
+    <section class="intro">
+      <div class="intro-content">
+        <div class="eyebrow"><i></i> INTERNET PARA PERSONAL</div>
+        <h1>Conectate a<br><span>otro nivel.</span></h1>
+        <p>Elegí tu plan, probá el servicio y disfrutá tu conexión.</p>
+
+        <div class="intro-actions">
+          <a class="button button-primary" href="https://apk.dtunnel.com.br/PiruNet_VPS_5.0.0.apk" target="_blank">
+            Descargar aplicación <span>↗</span>
+          </a>
+          <a class="button button-trial" href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20solicitar%20mi%20prueba%20gratuita%20de%202%20horas%20de%20PiruNet%20VPS." target="_blank">
+            <span class="trial-dot"></span> Solicitar prueba gratis
+          </a>
+        </div>
+        <div class="intro-note"><span class="check">✓</span> Probá gratis durante 2 horas</div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-        <div class="core"><span>PN</span><i></i></div>
-        <div class="float-chip chip-top">VPS <b>PREMIUM</b></div>
-        <div class="float-chip chip-bottom"><span class="pulse"></span> CONECTADO</div>
+      <div class="visual">
+        <div class="visual-ring ring-one"></div>
+        <div class="visual-ring ring-two"></div>
+        <div class="visual-core"><span>PN</span><small>PREMIUM VPS</small></div>
+        <div class="visual-tag tag-one">CONEXIÓN <b>ACTIVA</b></div>
+        <div class="visual-tag tag-two"><i></i> PIRUNET VPS</div>
       </div>
     </section>
 
-    <section class="plans-section" id="planes">
-      <div class="section-heading">
+    <section class="plans" id="planes">
+      <div class="section-top">
         <div>
-          <div class="eyebrow">PLANES DISPONIBLES</div>
-          <h2>Elegí tu plan</h2>
+          <div class="eyebrow">ELEGÍ TU EXPERIENCIA</div>
+          <h2>Encontrá tu plan</h2>
+          <p>Seleccioná duración y dispositivos.</p>
         </div>
-        <div class="device-picker">
+        <div class="device-control">
           <label for="devices">Dispositivos</label>
           <select id="devices">
             <option value="1">1 dispositivo</option>
@@ -61,88 +75,90 @@
         </div>
       </div>
 
-      <div class="plan-grid" id="planGrid">
+      <div class="plan-grid">
         <article class="plan-card" data-days="7">
-          <div class="plan-top"><span class="plan-duration">7 días</span><span class="plan-label">SEMANAL</span></div>
-          <div class="plan-price" data-price>$3.500</div>
-          <div class="plan-note">Acceso por 7 días</div>
-          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+          <div class="plan-meta"><span>01</span><small>SEMANAL</small></div>
+          <h3>7 días</h3>
+          <p>Ideal para comenzar.</p>
+          <div class="price" data-price>$3.500</div>
+          <button class="add-cart" type="button">Agregar al carrito <span>+</span></button>
         </article>
 
         <article class="plan-card" data-days="15">
-          <div class="plan-top"><span class="plan-duration">15 días</span><span class="plan-label">QUINCENAL</span></div>
-          <div class="plan-price" data-price>$5.000</div>
-          <div class="plan-note">Acceso por 15 días</div>
-          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+          <div class="plan-meta"><span>02</span><small>QUINCENAL</small></div>
+          <h3>15 días</h3>
+          <p>Más tiempo conectado.</p>
+          <div class="price" data-price>$5.000</div>
+          <button class="add-cart" type="button">Agregar al carrito <span>+</span></button>
         </article>
 
-        <article class="plan-card featured" data-days="30">
-          <div class="popular">MÁS ELEGIDO</div>
-          <div class="plan-top"><span class="plan-duration">30 días</span><span class="plan-label">MENSUAL</span></div>
-          <div class="plan-price" data-price>$6.500</div>
-          <div class="plan-note">Acceso por 30 días</div>
-          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+        <article class="plan-card plan-featured" data-days="30">
+          <div class="featured-label">MÁS ELEGIDO</div>
+          <div class="plan-meta"><span>03</span><small>MENSUAL</small></div>
+          <h3>30 días</h3>
+          <p>La opción preferida.</p>
+          <div class="price" data-price>$6.500</div>
+          <button class="add-cart" type="button">Agregar al carrito <span>+</span></button>
         </article>
 
         <article class="plan-card" data-days="60">
-          <div class="plan-top"><span class="plan-duration">60 días</span><span class="plan-label">BIMESTRAL</span></div>
-          <div class="plan-price" data-price>$12.000</div>
-          <div class="plan-note">Acceso por 60 días</div>
-          <button class="choose-btn" type="button">Elegir plan <span>→</span></button>
+          <div class="plan-meta"><span>04</span><small>BIMESTRAL</small></div>
+          <h3>60 días</h3>
+          <p>Más duración, más comodidad.</p>
+          <div class="price" data-price>$12.000</div>
+          <button class="add-cart" type="button">Agregar al carrito <span>+</span></button>
         </article>
       </div>
-      <p class="price-footnote">Precios en pesos argentinos · Elegí la cantidad de dispositivos.</p>
+
+      <div class="plans-foot">Precios en pesos argentinos · El valor cambia según la cantidad de dispositivos.</div>
     </section>
 
-    <section class="steps">
-      <div class="step"><span>01</span><div><b>Elegí tu plan</b><small>Seleccioná duración y dispositivos.</small></div></div>
-      <div class="step"><span>02</span><div><b>Realizá el pago</b><small>Pagá de forma simple y segura.</small></div></div>
-      <div class="step"><span>03</span><div><b>Activá tu acceso</b><small>Enviá el comprobante por WhatsApp.</small></div></div>
-    </section>
-
-    <section class="download-card">
-      <div class="download-icon">↓</div>
-      <div class="download-copy">
-        <span class="eyebrow">APP PIRUNET</span>
-        <h2>Todo listo para conectarte.</h2>
-        <p>Descargá la aplicación y preparate para comenzar.</p>
+    <section class="how">
+      <div class="how-title">
+        <div class="eyebrow">SIMPLE Y RÁPIDO</div>
+        <h2>¿Cómo empezar?</h2>
       </div>
-      <a class="download-btn" href="https://apk.dtunnel.com.br/PiruNet_VPS_5.0.0.apk" target="_blank" rel="noopener">
-        Descargar app <span>↗</span>
-      </a>
+      <div class="how-grid">
+        <div class="how-item"><span>01</span><b>Elegí tu plan</b><small>Seleccioná días y dispositivos.</small></div>
+        <div class="how-item"><span>02</span><b>Realizá el pago</b><small>Pagá desde Mercado Pago.</small></div>
+        <div class="how-item"><span>03</span><b>Enviá tu comprobante</b><small>Confirmamos tu compra por WhatsApp.</small></div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a class="brand footer-brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>Piru<span class="brand-light">Net</span><small>VPS PREMIUM</small></span>
+  <footer class="footer">
+    <a class="logo footer-logo" href="#">
+      <span class="logo-icon">P</span>
+      <span>Piru<span>Net</span><small>VPS PREMIUM</small></span>
     </a>
     <span>© <span id="year"></span> PiruNet VPS</span>
-    <a href="https://wa.me/5493844546841" target="_blank" rel="noopener">Soporte</a>
+    <a href="https://wa.me/5493844546841" target="_blank">Contacto</a>
   </footer>
 
-  <div class="modal" id="checkoutModal" aria-hidden="true">
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" type="button" aria-label="Cerrar" data-close>×</button>
-      <div class="eyebrow">CONFIRMÁ TU ELECCIÓN</div>
-      <h2 id="modalTitle">Tu plan está listo</h2>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-      <div class="order-summary">
-        <div><span>Plan</span><b id="summaryPlan">30 días</b></div>
-        <div><span>Dispositivos</span><b id="summaryDevices">1</b></div>
-        <div class="summary-total"><span>Total</span><strong id="summaryPrice">$6.500</strong></div>
-      </div>
-
-      <a class="pay-btn" href="https://link.mercadopago.com.ar/pirunet" target="_blank" rel="noopener">
-        Pagar con Mercado Pago <span>↗</span>
-      </a>
-      <a class="whatsapp-btn" id="whatsappOrder" href="#" target="_blank" rel="noopener">
-        Enviar comprobante por WhatsApp
-      </a>
-      <p class="modal-help">Después del pago, enviá tu comprobante para verificar y activar el servicio.</p>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div><span class="eyebrow">TU PEDIDO</span><h2>Carrito</h2></div>
+      <button class="close-cart" id="closeCart" type="button">×</button>
     </div>
-  </div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <span>🛒</span>
+        <b>Tu carrito está vacío</b>
+        <small>Agregá un plan para continuar.</small>
+      </div>
+    </div>
+
+    <div class="drawer-bottom">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+      <a class="checkout-button" id="payButton" href="https://link.mercadopago.com.ar/pirunet" target="_blank">
+        Continuar al pago <span>↗</span>
+      </a>
+      <a class="send-order" id="sendOrder" href="#" target="_blank">Enviar pedido por WhatsApp</a>
+      <small class="checkout-note">Después del pago, enviá el comprobante para verificar tu compra.</small>
+    </div>
+  </aside>
 </body>
 </html>
