@@ -1,4 +1,5 @@
 const WHATSAPP = "5493844546841";
+const DOWNLOAD_URL = "https://www.mediafire.com/file/a15224jxi7fc3ny/PiruNet_VPS_5.0.0.apk/file";
 const MP_LINK = "https://link.mercadopago.com.ar/pirunet";
 
 const prices = {
@@ -113,6 +114,30 @@ $("#checkoutBtn").addEventListener("click", () => {
   }, 350);
 });
 
+function updatePageView() {
+  const page = location.hash.replace("#", "") || "inicio";
+  const homePages = ["inicio", "planes", "descargas"];
+  const isHome = homePages.includes(page);
+
+  document.body.classList.toggle("subpage", !isHome);
+
+  document.querySelectorAll("main > section").forEach(section => {
+    section.classList.toggle("is-active-page", section.id === page);
+  });
+
+  if (isHome) {
+    document.querySelectorAll("main > section")
+      .forEach(section => section.classList.remove("is-active-page"));
+  }
+
+  if (!isHome && !document.getElementById(page)) {
+    location.hash = "#inicio";
+  }
+}
+
+window.addEventListener("hashchange", updatePageView);
+updatePageView();
+
 $("#menu").addEventListener("click", e => {
   if (e.target.closest("a")) {
     $("#menu").classList.remove("open");
@@ -134,6 +159,10 @@ $(".cart-open").addEventListener("click", () => {
     behavior: "smooth",
     block: "center"
   });
+});
+
+document.querySelectorAll('a[href*="mediafire"]').forEach(link => {
+  link.href = DOWNLOAD_URL;
 });
 
 $("#resellerLink").href = wa(
