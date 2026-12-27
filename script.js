@@ -36,6 +36,7 @@
   let selectedDevices = 1;
   let purchaseMode = "buy";
   let cart = [];
+  let checkoutItems = [];
   let checkoutMode = "buy";
   let toastTimer;
 
@@ -83,7 +84,8 @@
     const price = getPrice(selectedDays, selectedDevices);
 
     if ($("#unitPrice")) {
-      $("#unitPrice").textContent = money(price);
+      $("#unitPrice").textContent =
+        `${DAYS_LABEL[selectedDays]} · ${money(price)}`;
     }
 
     if ($("#summaryDuration")) {
@@ -92,7 +94,8 @@
 
     if ($("#summaryDevices")) {
       $("#summaryDevices").textContent =
-        selectedDevices + (selectedDevices === 1 ? " dispositivo" : " dispositivos");
+        selectedDevices +
+        (selectedDevices === 1 ? " dispositivo" : " dispositivos");
     }
 
     if ($("#summaryTotal")) {
@@ -154,14 +157,17 @@
   // ==========================================
 
   function updateCart() {
-    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    const count = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
 
     if ($("#cartCount")) {
       $("#cartCount").textContent = count;
     }
 
     if ($("#drawerCartCount")) {
-      $("#drawerCartCount").textContent = count;
+      $("#drawerCartCount").textContent = `(${count})`;
     }
 
     const container = $("#cartItems");
@@ -214,10 +220,6 @@
       $("#cartCheckout").disabled = cart.length === 0;
     }
 
-    if ($("#continuePurchase")) {
-      $("#continuePurchase").disabled = cart.length === 0;
-    }
-
     updateCheckoutSummary();
   }
 
@@ -251,24 +253,20 @@
     openDrawer("cart");
   }
 
-  if ($("#addToCart")) {
-    $("#addToCart").addEventListener("click", addToCart);
-  }
+  $("#addToCart")?.addEventListener("click", addToCart);
 
-  if ($("#cartItems")) {
-    $("#cartItems").addEventListener("click", event => {
-      const button = event.target.closest("[data-remove]");
+  $("#cartItems")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-remove]");
 
-      if (!button) return;
+    if (!button) return;
 
-      const id = Number(button.dataset.remove);
+    const id = Number(button.dataset.remove);
 
-      cart = cart.filter(item => item.id !== id);
+    cart = cart.filter(item => item.id !== id);
 
-      updateCart();
-      showToast("Producto eliminado.");
-    });
-  }
+    updateCart();
+    showToast("Producto eliminado.");
+  });
 
   // ==========================================
   // CARRITO Y MENÚ LATERAL
@@ -368,7 +366,7 @@
       history.pushState(null, "", hash || "#inicio");
     }
 
-    if (page === "tienda" || page === "aplicacion" || page === "preguntas") {
+    if (["tienda", "aplicacion", "preguntas"].includes(page)) {
       setTimeout(() => {
         document.getElementById(page)?.scrollIntoView({
           behavior: "smooth",
@@ -419,11 +417,15 @@
   // CHECKOUT
   // ==========================================
 
-  function getCartTotal() {
-    return cart.reduce(
+  function getItemsTotal(items) {
+    return items.reduce(
       (sum, item) => sum + item.price * item.quantity,
       0
     );
+  }
+
+  function getCartTotal() {
+    return getItemsTotal(cart);
   }
 
   function updateCheckoutSummary() {
@@ -431,17 +433,13 @@
 
     if (!summary) return;
 
-    if (cart.length === 0) {
-      summary.innerHTML = `
-        <p>Plan seleccionado: ${DAYS_LABEL[selectedDays]}</p>
-        <p>Dispositivos: ${selectedDevices}</p>
-        <strong>Total: ${money(getPrice(selectedDays, selectedDevices))}</strong>
-      `;
+    if (checkoutItems.length === 0) {
+      summary.innerHTML = "<p>No hay planes seleccionados.</p>";
       return;
     }
 
     summary.innerHTML = `
-      ${cart.map(item => `
+      ${checkoutItems.map(item => `
         <div class="summary-row">
           <span>
             ${DAYS_LABEL[item.days]} · ${item.devices} dispositivo(s)
@@ -453,15 +451,33 @@
 
       <div class="summary-row total-row">
         <span>Total</span>
-        <strong>${money(getCartTotal())}</strong>
+        <strong>${money(getItemsTotal(checkoutItems))}</strong>
       </div>
     `;
   }
 
-  function openCheckout() {
-    if (cart.length === 0) {
-      showToast("Primero agregá un plan al carrito.");
-      return;
+  function openCheckout(fromCart = false) {
+    if (fromCart) {
+      if (cart.length === 0) {
+        showToast("Tu carrito está vacío.");
+        return;
+      }
+
+      checkoutItems = cart.map(item => ({ ...item }));
+    } else {
+      const price = getPrice(selectedDays, selectedDevices);
+
+      if (!price) {
+        showToast("No se pudo identificar el precio del plan.");
+        return;
+      }
+
+      checkoutItems = [{
+        days: selectedDays,
+        devices: selectedDevices,
+        price,
+        quantity: 1
+      }];
     }
 
     checkoutMode = purchaseMode;
@@ -470,7 +486,10 @@
 
     const modal = $("#checkoutBackdrop");
 
-    if (!modal) return;
+    if (!modal) {
+      showToast("No se encontró la ventana de compra.");
+      return;
+    }
 
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -512,8 +531,15 @@
     }
   }
 
-  $("#cartCheckout")?.addEventListener("click", openCheckout);
-  $("#continuePurchase")?.addEventListener("click", openCheckout);
+  // BOTÓN DEL CARRITO: COMPRA LOS PRODUCTOS AGREGADOS
+  $("#cartCheckout")?.addEventListener("click", () => {
+    openCheckout(true);
+  });
+
+  // BOTÓN DEL RESUMEN: COMPRA DIRECTAMENTE EL PLAN SELECCIONADO
+  $("#continuePurchase")?.addEventListener("click", () => {
+    openCheckout(false);
+  });
 
   $("#checkoutClose")?.addEventListener("click", closeCheckout);
 
@@ -528,8 +554,8 @@
   // ==========================================
 
   function payAndReport() {
-    if (cart.length === 0) {
-      showToast("Tu carrito está vacío.");
+    if (checkoutItems.length === 0) {
+      showToast("No hay ningún plan para comprar.");
       return;
     }
 
@@ -546,35 +572,31 @@
       }
     }
 
-    const total = getCartTotal();
+    const total = getItemsTotal(checkoutItems);
 
-    const details = cart.map(item =>
+    const details = checkoutItems.map(item =>
       `• ${DAYS_LABEL[item.days]} | ${item.devices} dispositivo(s) | Cantidad: ${item.quantity} | ${money(item.price * item.quantity)}`
     ).join("\n");
 
-    let message = [
+    const message = [
       "Hola, PiruNet VPS. Quiero realizar un pedido.",
       "",
       "📦 DETALLE DEL PEDIDO",
       details,
       "",
       `💰 Total: ${money(total)}`,
-      `📝 Operación: ${checkoutMode === "renew" ? "Renovación" : "Nueva compra"}`
-    ];
-
-    if (checkoutMode === "renew") {
-      message.push(
-        "",
-        `👤 Usuario: ${user}`,
-        `📱 Teléfono: ${phone}`
-      );
-    }
-
-    message.push(
+      `📝 Operación: ${checkoutMode === "renew" ? "Renovación" : "Nueva compra"}`,
+      ...(checkoutMode === "renew"
+        ? [
+            "",
+            `👤 Usuario: ${user}`,
+            `📱 Teléfono: ${phone}`
+          ]
+        : []),
       "",
       "Realizaré el pago y envío este mensaje para informar mi pedido.",
       "Por favor, verificar la operación antes de activar el servicio."
-    );
+    ];
 
     const whatsappUrl =
       "https://wa.me/" + WHATSAPP +
@@ -599,7 +621,7 @@
   function updateSupportCount() {
     if ($("#supportCount") && supportProblem) {
       $("#supportCount").textContent =
-        supportProblem.value.length;
+        supportProblem.value.length + " / 2000";
     }
   }
 
@@ -635,6 +657,7 @@
   $("#referralSubmit")?.addEventListener("click", () => {
     const clientPhone = $("#referralPhone")?.value.trim() || "";
     const referredPhone = $("#referralReferredPhone")?.value.trim() || "";
+    const confirmed = $("#referralConfirm")?.checked || false;
 
     if (!clientPhone) {
       showToast("Ingresá el número de tu cliente.");
@@ -643,6 +666,11 @@
 
     if (!referredPhone) {
       showToast("Ingresá el número de la persona referida.");
+      return;
+    }
+
+    if (!confirmed) {
+      showToast("Confirmá que la persona referida ya concretó su compra.");
       return;
     }
 
