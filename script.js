@@ -1,54 +1,323 @@
 (() => {
   "use strict";
 
+  // ==========================================
+  // PIRUNET VPS — CONFIGURACIÓN
+  // ==========================================
+
+  const WHATSAPP = "5493844546841";
+  const MERCADOPAGO = "https://link.mercadopago.com.ar/pirunet";
+
   const PRICES = {
-    7: {1:3500,2:6000,3:8000,4:10000},
-    15:{1:5000,2:9000,3:12000,4:15000},
-    30:{1:6500,2:12000,3:16000,4:20000},
-    60:{1:12000,2:22000,3:31000,4:40000}
+    7:  { 1: 3500, 2: 6000, 3: 8000, 4: 10000 },
+    15: { 1: 5000, 2: 9000, 3: 12000, 4: 15000 },
+    30: { 1: 6500, 2: 12000, 3: 16000, 4: 20000 },
+    60: { 1: 12000, 2: 22000, 3: 31000, 4: 40000 }
   };
 
-  const MP_URL = "https://link.mercadopago.com.ar/pirunet";
-  const WA_NUMBER = "5493844546841";
+  const DAYS_LABEL = {
+    7: "7 días",
+    15: "15 días",
+    30: "1 mes",
+    60: "2 meses"
+  };
 
-  const money = n =>
-    "$ " + Number(n).toLocaleString("es-AR");
+  const money = value =>
+    "$" + Number(value).toLocaleString("es-AR");
 
-  const $ = id => document.getElementById(id);
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
 
-  let selectedDays = 7;
+  // ==========================================
+  // ESTADO
+  // ==========================================
+
+  let selectedDays = 30;
   let selectedDevices = 1;
-  let mode = "buy";
+  let purchaseMode = "buy";
   let cart = [];
-
-  try {
-    cart = JSON.parse(localStorage.getItem("pirunetCart") || "[]");
-    if (!Array.isArray(cart)) cart = [];
-  } catch (_) {
-    cart = [];
-  }
-
+  let checkoutMode = "buy";
   let toastTimer;
 
-  function toast(message) {
-    const el = $("toast");
-    el.textContent = message;
-    el.classList.add("show");
+  // ==========================================
+  // NOTIFICACIONES
+  // ==========================================
+
+  function showToast(message) {
+    const toast = $("#toast");
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(
-      () => el.classList.remove("show"), 2600
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2800);
+  }
+
+  // ==========================================
+  // PRECIO Y SELECCIÓN DE PLAN
+  // ==========================================
+
+  function getPrice(days, devices) {
+    return PRICES[days]?.[devices] || 0;
+  }
+
+  function updateSelection() {
+    $$(".choice[data-days]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        Number(button.dataset.days) === selectedDays
+      );
+    });
+
+    $$(".choice[data-devices]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        Number(button.dataset.devices) === selectedDevices
+      );
+    });
+
+    const price = getPrice(selectedDays, selectedDevices);
+
+    if ($("#unitPrice")) {
+      $("#unitPrice").textContent = money(price);
+    }
+
+    if ($("#summaryDuration")) {
+      $("#summaryDuration").textContent = DAYS_LABEL[selectedDays];
+    }
+
+    if ($("#summaryDevices")) {
+      $("#summaryDevices").textContent =
+        selectedDevices + (selectedDevices === 1 ? " dispositivo" : " dispositivos");
+    }
+
+    if ($("#summaryTotal")) {
+      $("#summaryTotal").textContent = money(price);
+    }
+
+    if ($("#modeHint")) {
+      $("#modeHint").textContent =
+        purchaseMode === "renew"
+          ? "Seleccioná el plan que querés renovar."
+          : "Tu nuevo servicio de PiruNet VPS.";
+    }
+
+    $$(".purchase-tab").forEach(tab => {
+      tab.classList.toggle(
+        "active",
+        tab.dataset.mode === purchaseMode
+      );
+    });
+  }
+
+  $$(".choice[data-days]").forEach(button => {
+    button.addEventListener("click", () => {
+      const days = Number(button.dataset.days);
+
+      if (!PRICES[days]) return;
+
+      selectedDays = days;
+      updateSelection();
+    });
+  });
+
+  $$(".choice[data-devices]").forEach(button => {
+    button.addEventListener("click", () => {
+      const devices = Number(button.dataset.devices);
+
+      if (![1, 2, 3, 4].includes(devices)) return;
+
+      selectedDevices = devices;
+      updateSelection();
+    });
+  });
+
+  $$(".purchase-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.mode;
+
+      if (mode !== "buy" && mode !== "renew") return;
+
+      purchaseMode = mode;
+      updateSelection();
+    });
+  });
+
+  updateSelection();
+
+  // ==========================================
+  // CARRITO
+  // ==========================================
+
+  function updateCart() {
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+
+    if ($("#cartCount")) {
+      $("#cartCount").textContent = count;
+    }
+
+    if ($("#drawerCartCount")) {
+      $("#drawerCartCount").textContent = count;
+    }
+
+    const container = $("#cartItems");
+
+    if (!container) return;
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="empty-cart">
+          <div style="font-size:35px;margin-bottom:10px">🛒</div>
+          <b>Tu carrito está vacío</b>
+          <p>Elegí un plan para comenzar.</p>
+        </div>
+      `;
+    } else {
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <b>PiruNet VPS · ${DAYS_LABEL[item.days]}</b>
+            <small>
+              ${item.devices} ${item.devices === 1 ? "dispositivo" : "dispositivos"}
+              ${item.quantity > 1 ? " · Cantidad: " + item.quantity : ""}
+            </small>
+          </div>
+
+          <div class="cart-item-price">
+            ${money(item.price * item.quantity)}
+            <button
+              class="remove-item"
+              data-remove="${item.id}"
+              type="button"
+            >
+              Eliminar
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
     );
+
+    if ($("#cartTotal")) {
+      $("#cartTotal").textContent = money(total);
+    }
+
+    if ($("#cartCheckout")) {
+      $("#cartCheckout").disabled = cart.length === 0;
+    }
+
+    if ($("#continuePurchase")) {
+      $("#continuePurchase").disabled = cart.length === 0;
+    }
+
+    updateCheckoutSummary();
   }
 
-  function saveCart() {
-    try {
-      localStorage.setItem("pirunetCart", JSON.stringify(cart));
-    } catch (_) {}
+  function addToCart() {
+    const price = getPrice(selectedDays, selectedDevices);
+
+    if (!price) {
+      showToast("No se pudo identificar el precio del plan.");
+      return;
+    }
+
+    const existing = cart.find(item =>
+      item.days === selectedDays &&
+      item.devices === selectedDevices
+    );
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        id: Date.now() + Math.random(),
+        days: selectedDays,
+        devices: selectedDevices,
+        price,
+        quantity: 1
+      });
+    }
+
+    updateCart();
+    showToast("Plan agregado al carrito.");
+    openDrawer("cart");
   }
 
-  // NAVEGACIÓN ENTRE INICIO Y SECCIONES
+  if ($("#addToCart")) {
+    $("#addToCart").addEventListener("click", addToCart);
+  }
 
-  const pageNames = [
+  if ($("#cartItems")) {
+    $("#cartItems").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+
+      if (!button) return;
+
+      const id = Number(button.dataset.remove);
+
+      cart = cart.filter(item => item.id !== id);
+
+      updateCart();
+      showToast("Producto eliminado.");
+    });
+  }
+
+  // ==========================================
+  // CARRITO Y MENÚ LATERAL
+  // ==========================================
+
+  function openDrawer(type) {
+    const isCart = type === "cart";
+
+    const drawer = isCart ? $("#cartDrawer") : $("#menuDrawer");
+    const backdrop = isCart ? $("#cartBackdrop") : $("#menuBackdrop");
+
+    if (drawer) drawer.classList.add("open");
+    if (backdrop) backdrop.classList.add("open");
+
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer(type) {
+    const isCart = type === "cart";
+
+    const drawer = isCart ? $("#cartDrawer") : $("#menuDrawer");
+    const backdrop = isCart ? $("#cartBackdrop") : $("#menuBackdrop");
+
+    if (drawer) drawer.classList.remove("open");
+    if (backdrop) backdrop.classList.remove("open");
+
+    if (
+      !$("#cartDrawer")?.classList.contains("open") &&
+      !$("#menuDrawer")?.classList.contains("open") &&
+      !$("#checkoutBackdrop")?.classList.contains("open")
+    ) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  $("#cartOpen")?.addEventListener("click", () => openDrawer("cart"));
+  $("#menuOpen")?.addEventListener("click", () => openDrawer("menu"));
+
+  $("#cartClose")?.addEventListener("click", () => closeDrawer("cart"));
+  $("#menuClose")?.addEventListener("click", () => closeDrawer("menu"));
+
+  $("#cartBackdrop")?.addEventListener("click", () => closeDrawer("cart"));
+  $("#menuBackdrop")?.addEventListener("click", () => closeDrawer("menu"));
+
+  // ==========================================
+  // NAVEGACIÓN ENTRE PÁGINAS
+  // ==========================================
+
+  const pageIds = [
     "revendedores",
     "descargas",
     "soporte",
@@ -59,394 +328,362 @@
     "privacidad"
   ];
 
-  function showHome() {
-    $("homeView").hidden = false;
+  function showPage(hash, updateHistory = true) {
+    const page = hash.replace("#", "");
+    const target = document.getElementById(page);
 
-    pageNames.forEach(name => {
-      $("view-" + name).hidden = true;
-    });
-
-    closeDrawer("menu");
-    window.scrollTo({top: 0, behavior: "smooth"});
-    history.replaceState(null, "", location.pathname + location.search + "#inicio");
-  }
-
-  function showPage(name) {
-    if (!pageNames.includes(name)) return;
-
-    $("homeView").hidden = true;
-
-    pageNames.forEach(item => {
-      $("view-" + item).hidden = item !== name;
-    });
+    const isInternalPage =
+      pageIds.includes(page) &&
+      target &&
+      target.classList.contains("extra-section");
 
     closeDrawer("menu");
+    closeDrawer("cart");
 
-    window.scrollTo({top: 0, behavior: "smooth"});
-    history.replaceState(null, "", location.pathname + location.search + "#" + name);
+    if (isInternalPage) {
+      document.body.classList.add("page-open");
+
+      $$(".extra-section").forEach(section => {
+        section.classList.remove("active-page");
+      });
+
+      target.classList.add("active-page");
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (updateHistory && location.hash !== hash) {
+        history.pushState(null, "", hash);
+      }
+
+      return;
+    }
+
+    document.body.classList.remove("page-open");
+
+    $$(".extra-section").forEach(section => {
+      section.classList.remove("active-page");
+    });
+
+    if (updateHistory && location.hash !== hash) {
+      history.pushState(null, "", hash || "#inicio");
+    }
+
+    if (page === "tienda" || page === "aplicacion" || page === "preguntas") {
+      setTimeout(() => {
+        document.getElementById(page)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 50);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
-  document.querySelectorAll("[data-view]").forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      showPage(link.dataset.view);
-    });
-  });
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
 
-  document.querySelectorAll("[data-home]").forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      showHome();
-    });
-  });
+    if (!link) return;
 
-  // VOLVER AL INICIO DESDE EL NAVEGADOR
+    const hash = link.getAttribute("href");
+
+    if (!hash || hash === "#") return;
+
+    const page = hash.replace("#", "");
+
+    if (
+      pageIds.includes(page) ||
+      ["inicio", "tienda", "aplicacion", "preguntas"].includes(page)
+    ) {
+      event.preventDefault();
+      showPage(hash);
+    }
+  });
 
   window.addEventListener("popstate", () => {
-    const section = location.hash.replace("#", "");
-
-    if (pageNames.includes(section)) {
-      showPage(section);
-    } else {
-      $("homeView").hidden = false;
-      pageNames.forEach(name => {
-        $("view-" + name).hidden = true;
-      });
-    }
+    showPage(location.hash || "#inicio", false);
   });
 
-  function updateSelection() {
-    $("unitPrice").textContent =
-      `${selectedDays} días · ${money(PRICES[selectedDays][selectedDevices])}`;
+  window.addEventListener("hashchange", () => {
+    showPage(location.hash || "#inicio", false);
+  });
 
-    $("summaryDuration").textContent =
-      `${selectedDays} días`;
+  $$(".page-back").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      showPage("#inicio");
+    });
+  });
 
-    $("summaryDevices").textContent = selectedDevices;
+  // ==========================================
+  // CHECKOUT
+  // ==========================================
 
-    $("summaryTotal").textContent =
-      money(PRICES[selectedDays][selectedDevices]);
-
-    $("modeHint").textContent =
-      mode === "buy"
-        ? "Nueva cuenta"
-        : "Renovación de cuenta existente";
+  function getCartTotal() {
+    return cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
   }
 
-  document.querySelectorAll("[data-days]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectedDays = Number(btn.dataset.days);
+  function updateCheckoutSummary() {
+    const summary = $("#checkoutSummary");
 
-      document.querySelectorAll("[data-days]").forEach(x => {
-        x.classList.toggle("active", x === btn);
-      });
+    if (!summary) return;
 
-      updateSelection();
-    });
-  });
-
-  document.querySelectorAll("[data-devices]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectedDevices = Number(btn.dataset.devices);
-
-      document.querySelectorAll("[data-devices]").forEach(x => {
-        x.classList.toggle("active", x === btn);
-      });
-
-      updateSelection();
-    });
-  });
-
-  document.querySelectorAll(".purchase-tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      mode = btn.dataset.mode;
-
-      document.querySelectorAll(".purchase-tab").forEach(x => {
-        const active = x === btn;
-        x.classList.toggle("active", active);
-        x.setAttribute("aria-selected", String(active));
-      });
-
-      updateSelection();
-    });
-  });
-
-  // CARRITO
-
-  function renderCart() {
-    $("cartCount").textContent = cart.length;
-    $("drawerCartCount").textContent = `(${cart.length})`;
-
-    $("cartTotal").textContent = money(
-      cart.reduce((sum, item) => sum + item.price, 0)
-    );
-
-    if (!cart.length) {
-      $("cartItems").innerHTML =
-        '<div class="empty-cart">Tu carrito está vacío.<br><a href="#tienda">Elegí tu primer plan</a></div>';
-
-      saveCart();
+    if (cart.length === 0) {
+      summary.innerHTML = `
+        <p>Plan seleccionado: ${DAYS_LABEL[selectedDays]}</p>
+        <p>Dispositivos: ${selectedDevices}</p>
+        <strong>Total: ${money(getPrice(selectedDays, selectedDevices))}</strong>
+      `;
       return;
     }
 
-    $("cartItems").innerHTML = cart.map((item, index) => `
-      <div class="cart-line">
-        <div>
-          <b>${item.days} días · ${item.devices} dispositivo${item.devices > 1 ? "s" : ""}</b>
-          <small>${item.mode === "renew" ? "Renovación" : "Nueva cuenta"}</small>
-          <button class="remove-item" data-remove="${index}">Eliminar</button>
+    summary.innerHTML = `
+      ${cart.map(item => `
+        <div class="summary-row">
+          <span>
+            ${DAYS_LABEL[item.days]} · ${item.devices} dispositivo(s)
+            ${item.quantity > 1 ? " × " + item.quantity : ""}
+          </span>
+          <b>${money(item.price * item.quantity)}</b>
         </div>
-        <strong>${money(item.price)}</strong>
+      `).join("")}
+
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <strong>${money(getCartTotal())}</strong>
       </div>
-    `).join("");
-
-    $("cartItems").querySelectorAll("[data-remove]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        cart.splice(Number(btn.dataset.remove), 1);
-        renderCart();
-      });
-    });
-
-    saveCart();
+    `;
   }
-
-  function addToCart() {
-    cart.push({
-      days: selectedDays,
-      devices: selectedDevices,
-      price: PRICES[selectedDays][selectedDevices],
-      mode
-    });
-
-    renderCart();
-    toast("Plan agregado al carrito.");
-  }
-
-  $("addToCart").addEventListener("click", addToCart);
-
-  // MENÚ Y CARRITO LATERALES
-
-  function openDrawer(which) {
-    const drawer = $(which === "menu" ? "menuDrawer" : "cartDrawer");
-    const back = $(which === "menu" ? "menuBackdrop" : "cartBackdrop");
-
-    drawer.classList.add("open");
-    back.classList.add("show");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeDrawer(which) {
-    $(which === "menu" ? "menuDrawer" : "cartDrawer")
-      .classList.remove("open");
-
-    $(which === "menu" ? "menuBackdrop" : "cartBackdrop")
-      .classList.remove("show");
-
-    const menuOpen = $("menuDrawer").classList.contains("open");
-    const cartOpen = $("cartDrawer").classList.contains("open");
-
-    if (!menuOpen && !cartOpen && !$("checkoutBackdrop").classList.contains("show")) {
-      document.body.style.overflow = "";
-    }
-  }
-
-  $("menuOpen").addEventListener("click", () => openDrawer("menu"));
-  $("menuClose").addEventListener("click", () => closeDrawer("menu"));
-  $("menuBackdrop").addEventListener("click", () => closeDrawer("menu"));
-
-  $("cartOpen").addEventListener("click", () => {
-    renderCart();
-    openDrawer("cart");
-  });
-
-  $("cartClose").addEventListener("click", () => closeDrawer("cart"));
-  $("cartBackdrop").addEventListener("click", () => closeDrawer("cart"));
-
-  // CHECKOUT
 
   function openCheckout() {
-    if (!cart.length) {
-      toast("Agregá al menos un plan al carrito.");
+    if (cart.length === 0) {
+      showToast("Primero agregá un plan al carrito.");
       return;
     }
+
+    checkoutMode = purchaseMode;
 
     closeDrawer("cart");
 
-    const hasRenew = cart.some(item => item.mode === "renew");
+    const modal = $("#checkoutBackdrop");
 
-    $("renewFields").classList.toggle("hidden", !hasRenew);
+    if (!modal) return;
 
-    $("checkoutIntro").textContent = hasRenew
-      ? "Completá los datos de la cuenta que querés renovar."
-      : "Revisá tu pedido antes de continuar a Mercado Pago.";
-
-    const total = cart.reduce(
-      (sum, item) => sum + item.price, 0
-    );
-
-    $("checkoutSummary").innerHTML =
-      cart.map(item => `
-        <div class="summary-row">
-          <span>${item.days} días · ${item.devices} disp. · ${item.mode === "renew" ? "Renovación" : "Nueva cuenta"}</span>
-          <b>${money(item.price)}</b>
-        </div>
-      `).join("") +
-      `
-        <div class="summary-row total-row">
-          <span>Total</span>
-          <strong>${money(total)}</strong>
-        </div>
-      `;
-
-    $("checkoutBackdrop").classList.add("show");
+    modal.classList.add("open");
     document.body.style.overflow = "hidden";
+
+    updateCheckoutSummary();
+    updateCheckoutMode();
   }
 
-  $("continuePurchase").addEventListener("click", openCheckout);
-  $("cartCheckout").addEventListener("click", openCheckout);
+  function updateCheckoutMode() {
+    const renewFields = $("#renewFields");
+
+    if (renewFields) {
+      renewFields.classList.toggle("hidden", checkoutMode !== "renew");
+    }
+
+    if ($("#checkoutTitle")) {
+      $("#checkoutTitle").textContent =
+        checkoutMode === "renew"
+          ? "Renovar servicio"
+          : "Finalizar compra";
+    }
+
+    if ($("#checkoutIntro")) {
+      $("#checkoutIntro").textContent =
+        checkoutMode === "renew"
+          ? "Completá tus datos para identificar tu cuenta."
+          : "Revisá tu pedido y continuá con el pago.";
+    }
+  }
 
   function closeCheckout() {
-    $("checkoutBackdrop").classList.remove("show");
+    $("#checkoutBackdrop")?.classList.remove("open");
 
     if (
-      !$("menuDrawer").classList.contains("open") &&
-      !$("cartDrawer").classList.contains("open")
+      !$("#cartDrawer")?.classList.contains("open") &&
+      !$("#menuDrawer")?.classList.contains("open")
     ) {
       document.body.style.overflow = "";
     }
   }
 
-  $("checkoutClose").addEventListener("click", closeCheckout);
+  $("#cartCheckout")?.addEventListener("click", openCheckout);
+  $("#continuePurchase")?.addEventListener("click", openCheckout);
 
-  $("checkoutBackdrop").addEventListener("click", e => {
-    if (e.target === $("checkoutBackdrop")) {
+  $("#checkoutClose")?.addEventListener("click", closeCheckout);
+
+  $("#checkoutBackdrop")?.addEventListener("click", event => {
+    if (event.target === $("#checkoutBackdrop")) {
       closeCheckout();
     }
   });
 
-  // MERCADO PAGO Y WHATSAPP
+  // ==========================================
+  // PAGAR Y ENVIAR PEDIDO POR WHATSAPP
+  // ==========================================
 
-  $("payAndReport").addEventListener("click", () => {
-    if (!cart.length) {
-      toast("Tu carrito está vacío.");
-      closeCheckout();
+  function payAndReport() {
+    if (cart.length === 0) {
+      showToast("Tu carrito está vacío.");
       return;
     }
 
-    const hasRenew = cart.some(item => item.mode === "renew");
+    let user = "";
+    let phone = "";
 
-    const user = $("renewUser").value.trim();
-    const phone = $("renewPhone").value.trim();
+    if (checkoutMode === "renew") {
+      user = $("#renewUser")?.value.trim() || "";
+      phone = $("#renewPhone")?.value.trim() || "";
 
-    if (hasRenew && (!user || !phone)) {
-      toast("Completá el usuario y el WhatsApp para renovar.");
-      return;
+      if (!user || !phone) {
+        showToast("Completá tu usuario y teléfono.");
+        return;
+      }
     }
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price, 0
-    );
+    const total = getCartTotal();
 
-    const lines = cart.map((item, i) =>
-      `${i + 1}. ${item.days} días | ${item.devices} dispositivo(s) | ${item.mode === "renew" ? "Renovación" : "Nueva cuenta"} | ${money(item.price)}`
+    const details = cart.map(item =>
+      `• ${DAYS_LABEL[item.days]} | ${item.devices} dispositivo(s) | Cantidad: ${item.quantity} | ${money(item.price * item.quantity)}`
     ).join("\n");
 
-    let message =
-      `Hola, PiruNet VPS. Quiero informar un pedido:\n\n${lines}\n\nTotal: ${money(total)}`;
+    let message = [
+      "Hola, PiruNet VPS. Quiero realizar un pedido.",
+      "",
+      "📦 DETALLE DEL PEDIDO",
+      details,
+      "",
+      `💰 Total: ${money(total)}`,
+      `📝 Operación: ${checkoutMode === "renew" ? "Renovación" : "Nueva compra"}`
+    ];
 
-    if (hasRenew) {
-      message +=
-        `\n\nDatos para renovación:\nUsuario: ${user}\nWhatsApp: ${phone}`;
+    if (checkoutMode === "renew") {
+      message.push(
+        "",
+        `👤 Usuario: ${user}`,
+        `📱 Teléfono: ${phone}`
+      );
     }
 
-    message +=
-      "\n\nVoy a realizar el pago mediante Mercado Pago. Adjunto el comprobante para que puedan verificarlo.";
+    message.push(
+      "",
+      "Realizaré el pago y envío este mensaje para informar mi pedido.",
+      "Por favor, verificar la operación antes de activar el servicio."
+    );
 
-    const wa =
-      "https://wa.me/" + WA_NUMBER +
-      "?text=" + encodeURIComponent(message);
+    const whatsappUrl =
+      "https://wa.me/" + WHATSAPP +
+      "?text=" + encodeURIComponent(message.join("\n"));
 
-    // Abrir WhatsApp en esta acción y Mercado Pago en la pestaña actual.
-    window.open(wa, "_blank", "noopener");
+    window.open(MERCADOPAGO, "_blank");
+    window.open(whatsappUrl, "_blank");
 
     closeCheckout();
-    window.location.href = MP_URL;
-  });
 
-  // SOPORTE
+    showToast("Continuá el pago y enviá tu pedido por WhatsApp.");
+  }
 
-  $("supportProblem").addEventListener("input", () => {
-    $("supportCount").textContent =
-      $("supportProblem").value.length + " / 2000";
-  });
+  $("#payAndReport")?.addEventListener("click", payAndReport);
 
-  $("supportWhatsApp").addEventListener("click", () => {
-    const problem = $("supportProblem").value.trim();
+  // ==========================================
+  // SOPORTE POR WHATSAPP
+  // ==========================================
+
+  const supportProblem = $("#supportProblem");
+
+  function updateSupportCount() {
+    if ($("#supportCount") && supportProblem) {
+      $("#supportCount").textContent =
+        supportProblem.value.length;
+    }
+  }
+
+  supportProblem?.addEventListener("input", updateSupportCount);
+
+  updateSupportCount();
+
+  $("#supportWhatsApp")?.addEventListener("click", () => {
+    const problem = supportProblem?.value.trim() || "";
 
     if (!problem) {
-      toast("Describí brevemente tu problema.");
-      $("supportProblem").focus();
+      showToast("Escribí tu consulta antes de continuar.");
       return;
     }
 
-    const msg =
-      "Hola, necesito ayuda con PiruNet VPS.\n\nMi problema:\n" +
-      problem;
+    const message = [
+      "Hola, PiruNet VPS. Necesito asistencia.",
+      "",
+      problem
+    ].join("\n");
 
     window.open(
-      "https://wa.me/" + WA_NUMBER +
-      "?text=" + encodeURIComponent(msg),
-      "_blank",
-      "noopener"
+      "https://wa.me/" + WHATSAPP +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
     );
   });
 
+  // ==========================================
   // REFERIDOS
+  // ==========================================
 
-  $("referralSubmit").addEventListener("click", () => {
-    const phone = $("referralPhone").value.trim();
+  $("#referralSubmit")?.addEventListener("click", () => {
+    const phone = $("#referralPhone")?.value.trim() || "";
+    const confirmed = $("#referralConfirm")?.checked || false;
 
     if (!phone) {
-      toast("Ingresá el número de la persona recomendada.");
-      $("referralPhone").focus();
+      showToast("Ingresá tu número de teléfono.");
       return;
     }
 
-    if (!$("referralConfirm").checked) {
-      toast("Confirmá que la compra ya se concretó.");
+    if (!confirmed) {
+      showToast("Confirmá que realizaste la compra.");
       return;
     }
 
-    const msg =
-      `Hola, quiero solicitar la verificación de un cupón del programa de referidos de PiruNet VPS.\n\nNúmero de WhatsApp de la persona recomendada: ${phone}\n\nConfirmo que la persona ya concretó su compra. Solicito que revisen si corresponde el cupón del 30%.`;
+    const message = [
+      "Hola, PiruNet VPS. Quiero solicitar la verificación de mi referido.",
+      "",
+      `📱 Mi teléfono: ${phone}`,
+      "",
+      "Solicito verificar la compra para acceder al beneficio correspondiente.",
+      "Quedo a la espera de la confirmación."
+    ].join("\n");
 
     window.open(
-      "https://wa.me/" + WA_NUMBER +
-      "?text=" + encodeURIComponent(msg),
-      "_blank",
-      "noopener"
+      "https://wa.me/" + WHATSAPP +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
     );
   });
 
+  // ==========================================
   // CERRAR CON ESCAPE
+  // ==========================================
 
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") {
-      closeDrawer("menu");
-      closeDrawer("cart");
-      closeCheckout();
-    }
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    closeDrawer("cart");
+    closeDrawer("menu");
+    closeCheckout();
   });
 
+  // ==========================================
   // INICIALIZACIÓN
+  // ==========================================
 
-  updateSelection();
-  renderCart();
+  updateCart();
 
-  const initialPage = location.hash.replace("#", "");
-
-  if (pageNames.includes(initialPage)) {
-    showPage(initialPage);
+  if (location.hash) {
+    showPage(location.hash, false);
+  } else {
+    document.body.classList.remove("page-open");
   }
 
 })();
