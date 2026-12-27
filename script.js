@@ -46,6 +46,75 @@
     } catch (_) {}
   }
 
+  // NAVEGACIÓN ENTRE INICIO Y SECCIONES
+
+  const pageNames = [
+    "revendedores",
+    "descargas",
+    "soporte",
+    "referidos",
+    "comunidad",
+    "servidores",
+    "terminos",
+    "privacidad"
+  ];
+
+  function showHome() {
+    $("homeView").hidden = false;
+
+    pageNames.forEach(name => {
+      $("view-" + name).hidden = true;
+    });
+
+    closeDrawer("menu");
+    window.scrollTo({top: 0, behavior: "smooth"});
+    history.replaceState(null, "", location.pathname + location.search + "#inicio");
+  }
+
+  function showPage(name) {
+    if (!pageNames.includes(name)) return;
+
+    $("homeView").hidden = true;
+
+    pageNames.forEach(item => {
+      $("view-" + item).hidden = item !== name;
+    });
+
+    closeDrawer("menu");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+    history.replaceState(null, "", location.pathname + location.search + "#" + name);
+  }
+
+  document.querySelectorAll("[data-view]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      showPage(link.dataset.view);
+    });
+  });
+
+  document.querySelectorAll("[data-home]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      showHome();
+    });
+  });
+
+  // VOLVER AL INICIO DESDE EL NAVEGADOR
+
+  window.addEventListener("popstate", () => {
+    const section = location.hash.replace("#", "");
+
+    if (pageNames.includes(section)) {
+      showPage(section);
+    } else {
+      $("homeView").hidden = false;
+      pageNames.forEach(name => {
+        $("view-" + name).hidden = true;
+      });
+    }
+  });
+
   function updateSelection() {
     $("unitPrice").textContent =
       `${selectedDays} días · ${money(PRICES[selectedDays][selectedDevices])}`;
@@ -102,6 +171,8 @@
     });
   });
 
+  // CARRITO
+
   function renderCart() {
     $("cartCount").textContent = cart.length;
     $("drawerCartCount").textContent = `(${cart.length})`;
@@ -153,6 +224,8 @@
 
   $("addToCart").addEventListener("click", addToCart);
 
+  // MENÚ Y CARRITO LATERALES
+
   function openDrawer(which) {
     const drawer = $(which === "menu" ? "menuDrawer" : "cartDrawer");
     const back = $(which === "menu" ? "menuBackdrop" : "cartBackdrop");
@@ -169,7 +242,12 @@
     $(which === "menu" ? "menuBackdrop" : "cartBackdrop")
       .classList.remove("show");
 
-    document.body.style.overflow = "";
+    const menuOpen = $("menuDrawer").classList.contains("open");
+    const cartOpen = $("cartDrawer").classList.contains("open");
+
+    if (!menuOpen && !cartOpen && !$("checkoutBackdrop").classList.contains("show")) {
+      document.body.style.overflow = "";
+    }
   }
 
   $("menuOpen").addEventListener("click", () => openDrawer("menu"));
@@ -184,9 +262,7 @@
   $("cartClose").addEventListener("click", () => closeDrawer("cart"));
   $("cartBackdrop").addEventListener("click", () => closeDrawer("cart"));
 
-  document.querySelectorAll(".menu-links a").forEach(a => {
-    a.addEventListener("click", () => closeDrawer("menu"));
-  });
+  // CHECKOUT
 
   function openCheckout() {
     if (!cart.length) {
@@ -231,7 +307,13 @@
 
   function closeCheckout() {
     $("checkoutBackdrop").classList.remove("show");
-    document.body.style.overflow = "";
+
+    if (
+      !$("menuDrawer").classList.contains("open") &&
+      !$("cartDrawer").classList.contains("open")
+    ) {
+      document.body.style.overflow = "";
+    }
   }
 
   $("checkoutClose").addEventListener("click", closeCheckout);
@@ -241,6 +323,8 @@
       closeCheckout();
     }
   });
+
+  // MERCADO PAGO Y WHATSAPP
 
   $("payAndReport").addEventListener("click", () => {
     if (!cart.length) {
@@ -282,13 +366,14 @@
       "https://wa.me/" + WA_NUMBER +
       "?text=" + encodeURIComponent(message);
 
-    window.open(MP_URL, "_blank");
-    window.open(wa, "_blank");
+    // Abrir WhatsApp en esta acción y Mercado Pago en la pestaña actual.
+    window.open(wa, "_blank", "noopener");
 
     closeCheckout();
-
-    toast("Se abrió Mercado Pago y WhatsApp. Enviá el mensaje con tu comprobante.");
+    window.location.href = MP_URL;
   });
+
+  // SOPORTE
 
   $("supportProblem").addEventListener("input", () => {
     $("supportCount").textContent =
@@ -311,9 +396,12 @@
     window.open(
       "https://wa.me/" + WA_NUMBER +
       "?text=" + encodeURIComponent(msg),
-      "_blank"
+      "_blank",
+      "noopener"
     );
   });
+
+  // REFERIDOS
 
   $("referralSubmit").addEventListener("click", () => {
     const phone = $("referralPhone").value.trim();
@@ -335,9 +423,12 @@
     window.open(
       "https://wa.me/" + WA_NUMBER +
       "?text=" + encodeURIComponent(msg),
-      "_blank"
+      "_blank",
+      "noopener"
     );
   });
+
+  // CERRAR CON ESCAPE
 
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
@@ -347,7 +438,15 @@
     }
   });
 
+  // INICIALIZACIÓN
+
   updateSelection();
   renderCart();
+
+  const initialPage = location.hash.replace("#", "");
+
+  if (pageNames.includes(initialPage)) {
+    showPage(initialPage);
+  }
 
 })();
