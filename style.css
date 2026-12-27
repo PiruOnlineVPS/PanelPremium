@@ -729,3 +729,30 @@ button,input {
 .brand {
   font-size:17px}
 }
+
+
+/* Navegación por apartados: la portada queda limpia. */
+body.subpage main > section {
+  display:none;
+}
+body.subpage main > section.is-active-page {
+  display:block;
+}
+body.subpage .footer {
+  display:none;
+}
+body.subpage main > section.is-active-page {
+  min-height:calc(100vh - 106px);
+}
+.download-card {
+  max-width:560px;
+  margin:0 auto;
+}
+@media(max-width:760px) {
+  body.subpage main > section.is-active-page {
+    min-height:calc(100vh - 98px);
+  }
+}
+body.subpage .cart-open {
+  display:none;
+}
