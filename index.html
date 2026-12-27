@@ -1,116 +1,319 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="PiruNet VPS: planes, compras, renovaciones, descargas y programa de referidos.">
-  <title>PiruNet VPS | Internet sin límites</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Comprá o renová tu servicio PiruNet VPS.">
+  <title>Tienda | PiruNet VPS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="topline"><span class="status-dot"></span> Plataforma oficial de PiruNet VPS</div>
-  <header class="header">
-    <a class="brand" href="#inicio" aria-label="PiruNet VPS inicio">
-      <span class="brand-mark">P</span><span>PiruNet <b>VPS</b></span>
-    </a>
-    <div class="header-actions">
-      <button class="icon-btn cart-open" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span class="cart-count" id="cartCount">0</span></button>
-      <button class="icon-btn menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-    <nav class="menu" id="menu">
-      <a href="#revendedores">Revendedores</a><a href="#referidos">Referidos</a><a href="#descargas">Descargas</a><a href="#soporte">Soporte</a><a href="#preguntas">Preguntas frecuentes</a>
-    </nav>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#inicio">
+    <span class="brand-mark">P</span>
+    <span><b>PiruNet</b><small>VPS</small></span>
+  </a>
+  <nav class="desktop-nav">
+    <a href="#tienda">Tienda</a>
+    <a href="#aplicacion">Aplicación</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-button" id="cartOpen" aria-label="Carrito">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="icon-button" id="menuOpen" aria-label="Menú">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main>
-    <section class="hero section" id="inicio">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="status-dot"></span> CONECTIVIDAD PARA VOS</span>
-        <h1>Tu conexión.<br><span>Sin límites.</span></h1>
-        <p>Elegí tu plan de PiruNet VPS y gestioná tu servicio de forma simple, rápida y segura.</p>
-        <div class="hero-buttons"><a class="btn btn-primary" href="#planes">Ver planes <span>↗</span></a><a class="btn btn-ghost" href="#descargas">Descargar aplicación</a></div>
-        <div class="hero-note"><span class="note-icon">✓</span> Atención y gestión directa por WhatsApp</div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="core"><span class="core-p">P</span><small>PIRUNET<br>VPS</small></div>
-        <span class="float-chip chip-a">● Conectividad</span><span class="float-chip chip-b">PIRUNET / VPS</span>
-      </div>
-    </section>
+<main>
+<section class="hero section-wrap" id="inicio">
+  <div class="hero-copy">
+    <span class="eyebrow"><i></i> CONECTIVIDAD PARA VOS</span>
+    <h1>Tu conexión.<br><span>Sin límites.</span></h1>
+    <p>Comprá o renová tu servicio. Elegí la duración y la cantidad de dispositivos que necesitás.</p>
+    <a class="button button-primary" href="#tienda">Ver planes <span>↗</span></a>
+    <div class="hero-note"><span class="check">✓</span> Atención y gestión directa por WhatsApp</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="hero-core"><span class="core-p">P</span><b>PIRUNET</b><small>VPS</small></div>
+    <span class="float-dot dot-a"></span>
+    <span class="float-dot dot-b"></span>
+    <span class="float-dot dot-c"></span>
+  </div>
+</section>
 
-    <section class="section" id="planes">
-      <div class="section-heading"><span class="eyebrow">TIENDA ONLINE</span><h2>Elegí tu próximo plan</h2><p>Seleccioná la duración y la cantidad de dispositivos.</p></div>
-      <div class="shop-layout">
-        <div class="plan-area">
-          <div class="selector-block"><h3>1. Duración del servicio</h3><div class="choice-row" id="durationChoices">
-            <button class="choice active" data-days="7">7 días</button><button class="choice" data-days="15">15 días</button><button class="choice" data-days="30">30 días</button><button class="choice" data-days="60">60 días</button>
-          </div></div>
-          <div class="selector-block"><h3>2. Cantidad de dispositivos</h3><div class="choice-row device-choices" id="deviceChoices">
-            <button class="choice active" data-devices="1">1 dispositivo</button><button class="choice" data-devices="2">2 dispositivos</button><button class="choice" data-devices="3">3 dispositivos</button><button class="choice" data-devices="4">4 dispositivos</button>
-          </div></div>
-          <div class="selected-plan"><div><span class="eyebrow">TU SELECCIÓN</span><h3 id="selectedLabel">7 días · 1 dispositivo</h3><p>Servicio PiruNet VPS</p></div><div class="selected-price" id="selectedPrice">$3.500</div></div>
-          <button class="btn btn-primary full" id="addToCart">Agregar al carrito <span>＋</span></button>
+<section class="section-wrap shop-section" id="tienda">
+  <div class="section-heading">
+    <span class="eyebrow blue">TIENDA ONLINE</span>
+    <h2>Elegí tu plan</h2>
+    <p>Seleccioná la duración y la cantidad de dispositivos.</p>
+  </div>
+  <div class="shop-layout">
+    <div class="panel plan-panel">
+      <div class="purchase-tabs">
+        <button class="purchase-tab active" data-mode="buy">Comprar</button>
+        <button class="purchase-tab" data-mode="renew">Renovar</button>
+      </div>
+      <div class="field-block">
+        <label>Duración</label>
+        <div class="choice-grid duration-grid">
+          <button class="choice active" data-days="7">7 días</button>
+          <button class="choice" data-days="15">15 días</button>
+          <button class="choice" data-days="30">30 días</button>
+          <button class="choice" data-days="60">60 días</button>
         </div>
-        <aside class="cart-panel" id="cartPanel"><div class="cart-title"><h3>Tu carrito</h3><span class="cart-pill" id="cartPill">0 productos</span></div><div id="cartItems" class="cart-items"><div class="empty-cart">Tu carrito está vacío.<br><small>Elegí un plan para comenzar.</small></div></div><div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div><button class="btn btn-primary full" id="checkoutBtn" disabled>Continuar con Mercado Pago <span>→</span></button><p class="tiny center">Luego podrás informar tu pago por WhatsApp.</p></aside>
       </div>
-    </section>
-
-    <section class="app-band section">
-      <div class="app-icon">P</div><div><span class="eyebrow">APLICACIÓN OFICIAL</span><h2>Todo listo para conectarte.</h2><p>Descargá PiruNet VPS y accedé a tu servicio desde Android.</p></div><a class="btn btn-light" href="#descargas">Ver descarga <span>↓</span></a>
-    </section>
-
-    <section class="section" id="revendedores">
-      <div class="section-heading"><span class="eyebrow">CRECÉ CON PIRUNET</span><h2>Convertite en revendedor</h2><p>Sumate al programa de revendedores y ofrecé PiruNet VPS a nuevos clientes.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon">↗</div><h3>Ampliá tu alcance</h3><p>Compartí el servicio con personas de tu entorno y generá nuevas oportunidades.</p></article>
-        <article class="feature-card"><div class="feature-icon">◇</div><h3>Gestioná tus clientes</h3><p>Consultá las condiciones del programa y cómo comenzar a trabajar con nosotros.</p></article>
-        <article class="feature-card"><div class="feature-icon">◎</div><h3>Atención directa</h3><p>Contactanos para conocer los requisitos, créditos y modalidad de trabajo.</p></article>
+      <div class="field-block">
+        <label>Dispositivos</label>
+        <div class="choice-grid device-grid">
+          <button class="choice active" data-devices="1">1 dispositivo</button>
+          <button class="choice" data-devices="2">2 dispositivos</button>
+          <button class="choice" data-devices="3">3 dispositivos</button>
+          <button class="choice" data-devices="4">4 dispositivos</button>
+        </div>
       </div>
-      <div class="center-action"><a class="btn btn-primary" id="resellerLink" target="_blank" rel="noopener">Quiero ser revendedor <span>↗</span></a></div>
-    </section>
+      <div class="unit-price" id="unitPrice">7 días · $ 3.500</div>
+      <div class="new-account" id="modeHint">Nueva cuenta</div>
+      <button class="button button-outline add-cart" id="addToCart">Agregar al carrito <span>＋</span></button>
+      <p class="fine-print">El pedido se confirma manualmente por WhatsApp una vez acreditado el pago.</p>
+    </div>
+    <aside class="panel order-panel">
+      <div class="order-title">
+        <div><span class="eyebrow blue">RESUMEN</span><h3>Tu plan</h3></div>
+        <span class="order-icon">⌑</span>
+      </div>
+      <div class="summary-row"><span>Duración</span><b id="summaryDuration">7 días</b></div>
+      <div class="summary-row"><span>Dispositivos</span><b id="summaryDevices">1</b></div>
+      <div class="summary-row total-row"><span>Total</span><strong id="summaryTotal">$ 3.500</strong></div>
+      <button class="button button-primary full" id="continuePurchase">Continuar con la compra <span>→</span></button>
+      <p class="payment-note"><span class="mp-dot">●</span> Pago mediante Mercado Pago</p>
+    </aside>
+  </div>
+</section>
 
-    <section class="section downloads-section" id="descargas">
-      <div class="section-heading"><span class="eyebrow">CENTRO DE DESCARGAS</span><h2>Descargas</h2><p>Descargá PiruNet VPS para Android desde su enlace oficial.</p></div>
-      <article class="download-card">
-        <div class="download-top"><div class="app-symbol">P</div><span class="latest"><i></i> Última versión</span></div>
+<section class="section-wrap app-section" id="aplicacion">
+  <div class="app-card">
+    <div class="app-icon"><span>P</span></div>
+    <div class="app-copy">
+      <span class="eyebrow">APLICACIÓN OFICIAL</span>
+      <h2>Descargá PiruNet VPS</h2>
+      <p>Descargá nuestra aplicación oficial para Android y accedé a tu servicio desde tu dispositivo.</p>
+    </div>
+    <a class="button button-cyan" href="https://www.mediafire.com/file/a15224jxi7fc3ny/PiruNet_VPS_5.0.0.apk/file" target="_blank" rel="noopener">Descargar APK ↗</a>
+  </div>
+</section>
+
+<section class="section-wrap faq-section" id="preguntas">
+  <div class="section-heading">
+    <span class="eyebrow blue">PREGUNTAS FRECUENTES</span>
+    <h2>¿Tenés alguna duda?</h2>
+    <p>Encontrá respuestas rápidas sobre nuestras compras, cuentas y renovaciones.</p>
+  </div>
+  <div class="faq-list">
+    <details><summary>¿Qué incluye un plan de PiruNet VPS?</summary><p>Incluye el servicio correspondiente a la duración y cantidad de dispositivos seleccionados al realizar el pedido.</p></details>
+    <details><summary>¿Cómo recibo mi cuenta después de realizar el pago?</summary><p>Una vez acreditado y verificado el pago, coordinamos la entrega de los datos de tu cuenta por WhatsApp.</p></details>
+    <details><summary>¿Cuánto tarda en activarse mi cuenta?</summary><p>La activación se gestiona manualmente después de verificar el pago. El tiempo puede variar según la disponibilidad y el horario de atención.</p></details>
+    <details><summary>¿Puedo renovar una cuenta que ya tengo?</summary><p>Sí. Elegí “Renovar” e indicá tu usuario y número de WhatsApp para identificar tu servicio.</p></details>
+    <details><summary>¿Puedo usar mi cuenta en varios dispositivos?</summary><p>Sí. Seleccioná la cantidad de dispositivos disponible en el selector de planes. El límite será el indicado en tu compra.</p></details>
+    <details><summary>¿Qué métodos de pago aceptan?</summary><p>Los pagos se realizan mediante Mercado Pago. Después, enviá el comprobante por WhatsApp para solicitar la verificación.</p></details>
+    <details><summary>¿Dónde puedo consultar mis compras?</summary><p>La gestión y confirmación de los pedidos se realiza directamente por WhatsApp. No hay un historial automático de compras.</p></details>
+    <details><summary>¿Qué hago si tengo un problema con mi compra o mi cuenta?</summary><p>Ingresá a Soporte desde el menú, describí el inconveniente y contactanos por WhatsApp.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-main section-wrap">
+    <div class="footer-brand">
+      <a class="brand" href="#inicio"><span class="brand-mark">P</span><span><b>PiruNet</b><small>VPS</small></span></a>
+      <p>Conectate a nuestra red con servidores optimizados y una experiencia simple.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a>
+      <a href="#referidos">Referidos</a><a href="#comunidad">Comunidad</a>
+      <a href="#servidores">Servidores</a><a href="#aplicacion">Descargas</a>
+      <a href="#soporte">Soporte</a>
+    </div>
+  </div>
+  <div class="footer-bottom section-wrap">
+    <span>© 2026 PiruNet VPS. Todos los derechos reservados.</span>
+    <div><a href="#terminos">Términos y condiciones</a><a href="#privacidad">Privacidad</a></div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="menuBackdrop"></div>
+<aside class="drawer menu-drawer" id="menuDrawer">
+  <div class="drawer-head">
+    <a class="brand" href="#inicio"><span class="brand-mark">P</span><span><b>PiruNet</b><small>VPS</small></span></a>
+    <button class="close-button" id="menuClose">×</button>
+  </div>
+  <p class="drawer-caption">MENÚ PRINCIPAL</p>
+  <nav class="menu-links">
+    <a href="#revendedores"><span class="menu-icon">♙</span><span><b>Revendedores</b><small>Conocé cómo obtener ganancias</small></span><i>→</i></a>
+    <a href="#descargas"><span class="menu-icon">↓</span><span><b>Descargas</b><small>Aplicación para Android</small></span><i>→</i></a>
+    <a href="#soporte"><span class="menu-icon">◉</span><span><b>Soporte</b><small>Contactá con nuestro equipo</small></span><i>→</i></a>
+    <a href="#referidos"><span class="menu-icon">◇</span><span><b>Referidos</b><small>Obtené tu cupón de descuento</small></span><i>→</i></a>
+  </nav>
+</aside>
+
+<div class="drawer-backdrop" id="cartBackdrop"></div>
+<aside class="drawer cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <div><span class="eyebrow blue">TU PEDIDO</span><h3>Carrito <span id="drawerCartCount">(0)</span></h3></div>
+    <button class="close-button" id="cartClose">×</button>
+  </div>
+  <div id="cartItems" class="cart-items"><div class="empty-cart">Tu carrito está vacío.<br><a href="#tienda">Elegí tu primer plan</a></div></div>
+  <div class="cart-footer">
+    <div class="summary-row total-row"><span>Total</span><strong id="cartTotal">$ 0</strong></div>
+    <button class="button button-primary full" id="cartCheckout">Continuar con la compra →</button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="checkoutBackdrop">
+  <section class="modal" role="dialog" aria-modal="true">
+    <button class="close-button modal-close" id="checkoutClose">×</button>
+    <span class="eyebrow blue">FINALIZAR PEDIDO</span>
+    <h2 id="checkoutTitle">Confirmá tus datos</h2>
+    <p class="modal-intro" id="checkoutIntro">Revisá tu pedido antes de continuar a Mercado Pago.</p>
+    <div id="checkoutSummary" class="checkout-summary"></div>
+    <div id="renewFields" class="form-fields hidden">
+      <label for="renewUser">Usuario de tu cuenta actual</label>
+      <input id="renewUser" type="text" maxlength="80" placeholder="Ingresá tu usuario">
+      <label for="renewPhone">Número de WhatsApp</label>
+      <input id="renewPhone" type="tel" maxlength="30" placeholder="Ej.: 3844 123456">
+    </div>
+    <div class="modal-actions">
+      <button class="button button-primary full" id="payAndReport">Ir a Mercado Pago y enviar pedido por WhatsApp ↗</button>
+    </div>
+    <p class="fine-print">El enlace de Mercado Pago es general. El pedido no se confirma automáticamente: enviá el mensaje por WhatsApp y aguardá la verificación manual.</p>
+  </section>
+</div>
+
+<section class="extra-section section-wrap" id="revendedores">
+  <div class="section-heading">
+    <span class="eyebrow blue">PROGRAMA COMERCIAL</span>
+    <h2>Convertite en revendedor</h2>
+    <p>Ofrecé cuentas de PiruNet VPS y obtené una ganancia por cada venta concretada.</p>
+  </div>
+  <div class="info-grid">
+    <article class="info-card"><span class="card-number">01</span><h3>Solicitá participar</h3><p>Contactanos por WhatsApp para consultar las condiciones y solicitar tu incorporación al programa.</p></article>
+    <article class="info-card"><span class="card-number">02</span><h3>Ofrecé el servicio</h3><p>Compartí los planes de PiruNet VPS, atendé a tus clientes y gestioná las ventas de nuevas cuentas o renovaciones.</p></article>
+    <article class="info-card"><span class="card-number">03</span><h3>Obtené ganancias</h3><p>Por cada venta concretada, recibís el importe correspondiente al plan vendido, según las condiciones vigentes.</p></article>
+  </div>
+  <div class="commission-panel">
+    <div><span class="eyebrow">GANANCIA POR VENTA · 1 DISPOSITIVO</span><h3>Tu trabajo también tiene recompensa.</h3></div>
+    <div class="commission-list">
+      <div><span>Plan semanal · $3.500</span><b>$1.100</b></div>
+      <div><span>Plan quincenal · $5.000</span><b>$1.500</b></div>
+      <div><span>Plan mensual · $6.500</span><b>$2.000</b></div>
+    </div>
+  </div>
+  <p class="fine-print">Los importes indicados corresponden a planes de 1 dispositivo. Para otras duraciones o cantidades, consultá las condiciones con PiruNet VPS.</p>
+  <a class="button button-primary" href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20consultar%20para%20ser%20revendedor%20de%20PiruNet%20VPS.">Quiero ser revendedor ↗</a>
+</section>
+
+<section class="extra-section download-section" id="descargas">
+  <div class="section-wrap">
+    <div class="section-heading"><span class="eyebrow blue">APLICACIÓN OFICIAL</span><h2>Descargas</h2><p>Descargá PiruNet VPS para Android.</p></div>
+    <div class="download-card">
+      <div class="phone-mini">▯</div>
+      <div class="download-info">
+        <span class="eyebrow blue">PIRUNET VPS PARA ANDROID</span>
         <h3>PiruNet VPS para Android</h3>
-        <div class="version-table"><div><span>Versión</span><strong>5.0.0</strong></div><div><span>Tamaño</span><strong>37,93 MB</strong></div><div><span>Publicación</span><strong>27 Dic 2026</strong></div></div>
-        <a class="btn btn-primary full" href="https://www.mediafire.com/file/a15224jxi7fc3ny/PiruNet_VPS_5.0.0.apk/file" target="_blank" rel="noopener">Descargar PiruNet VPS <span>↓</span></a>
-      </article>
-    </section>
-
-    <section class="support-section section" id="soporte">
-      <div class="support-card"><div class="support-symbol">✳</div><div><span class="eyebrow">ESTAMOS PARA AYUDARTE</span><h2>¿Necesitás soporte?</h2><p>Escribinos por WhatsApp para consultas, asistencia, compras o renovaciones.</p></div><a class="btn btn-light" id="supportLink" target="_blank" rel="noopener">Contactar soporte <span>↗</span></a></div>
-    </section>
-
-    <section class="section referrals" id="referidos">
-      <div class="section-heading"><span class="eyebrow">PROGRAMA DE REFERIDOS</span><h2>Recomendá PiruNet VPS.<br><span>Obtené tu cupón.</span></h2><p>Si alguien de tu familia o de tu círculo cercano compra PiruNet VPS gracias a tu recomendación, podés solicitar un cupón de descuento para vos.</p></div>
-      <div class="coupon-card"><div><span class="eyebrow">PORCENTAJE DEL CUPÓN</span><strong>30<small>%</small></strong><p>Sujeto a la verificación de la compra.</p></div><div class="coupon-stamp">BENEFICIO<br>EXCLUSIVO</div></div>
-      <div class="section-heading compact"><h2>Así funciona el programa</h2><p>El orden importa: primero la compra, después la solicitud.</p></div>
-      <div class="steps-grid">
-        <article class="step-card"><span>01</span><h3>Recomendá el servicio</h3><p>Contale a esa persona sobre PiruNet VPS e indicále que puede consultar y comprar directamente por WhatsApp.</p><a id="recommendLink" target="_blank" rel="noopener">Contactar por WhatsApp ↗</a></article>
-        <article class="step-card"><span>02</span><h3>Esperá la compra</h3><p>La persona debe completar efectivamente la compra. Si solo consulta o pide información, no se entrega ningún cupón.</p></article>
-        <article class="step-card"><span>03</span><h3>Solicitá tu cupón</h3><p>Después de concretarse la compra, completá el formulario con el número de celular de la persona recomendada.</p></article>
+        <p>Versión <b>5.0.0</b> · Publicación <b>27 dic 2026</b></p>
       </div>
-      <div class="request-card"><div class="request-heading"><span class="eyebrow">SOLICITUD DE CUPÓN</span><h2>¿Ya se concretó la compra?</h2><p>Completá los datos para que podamos revisar tu recomendación.</p></div>
-        <form id="referralForm"><label for="referredPhone">Número de celular de la persona que recomendaste</label><input id="referredPhone" name="phone" type="tel" inputmode="tel" placeholder="Ej.: 3844 123456" required><small>Ingresá el número de la persona que compró, no tu propio número.</small><label class="check-line"><input type="checkbox" id="purchaseConfirmed" required><span>Confirmo que la persona recomendada ya concretó su compra de PiruNet VPS.</span></label><button class="btn btn-primary full" type="submit">Continuar por WhatsApp <span>↗</span></button><p class="tiny">WhatsApp se abrirá con el mensaje preparado. Revisalo y envialo para solicitar la verificación. El cupón no se genera automáticamente.</p></form>
-      </div>
-      <div class="warning-box"><strong>ⓘ Importante: no solicites el cupón antes de tiempo.</strong><p>Si la persona todavía no compró, esperá hasta que la compra se haya concretado. Enviar el formulario no genera el cupón automáticamente. La recomendación y la compra deberán verificarse antes de confirmar el beneficio.</p></div>
-    </section>
+      <span class="latest-badge">Última versión</span>
+      <a class="button button-primary download-button" href="https://www.mediafire.com/file/a15224jxi7fc3ny/PiruNet_VPS_5.0.0.apk/file" target="_blank" rel="noopener">Descargar KingSSJ VPN ↗</a>
+    </div>
+  </div>
+</section>
 
-    <section class="section faq-section" id="preguntas"><div class="section-heading"><span class="eyebrow">CENTRO DE AYUDA</span><h2>Preguntas frecuentes</h2></div>
-      <details><summary>¿Cómo compro un plan?</summary><p>Elegí la duración y los dispositivos, agregá el plan al carrito y continuá con el pago. Después informá el pago por WhatsApp.</p></details>
-      <details><summary>¿Cómo renuevo mi servicio?</summary><p>Seleccioná el plan que necesitás y contactanos por WhatsApp para informar tu renovación.</p></details>
-      <details><summary>¿Cómo solicito un cupón por referido?</summary><p>La persona recomendada debe haber concretado su compra. Luego completá el formulario de referidos para solicitar la verificación.</p></details>
-    </section>
-  </main>
+<section class="extra-section section-wrap" id="soporte">
+  <div class="section-heading">
+    <span class="eyebrow blue">CENTRO DE SOPORTE</span><h2>¿Necesitás ayuda?</h2>
+    <p>Contanos qué problema estás teniendo y contactá directamente con nuestro equipo de soporte.</p>
+  </div>
+  <div class="support-card">
+    <label for="supportProblem">Describí tu problema</label>
+    <p>Cuanto más detalles nos des, más rápido podremos ayudarte.</p>
+    <textarea id="supportProblem" maxlength="2000" placeholder="Ejemplo: No puedo conectarme al servidor..."></textarea>
+    <div class="textarea-footer"><span>Tu consulta</span><span id="supportCount">0 / 2000</span></div>
+    <div class="whatsapp-box">
+      <div class="whatsapp-symbol">◔</div>
+      <div><b>WhatsApp</b><p>Contactá directamente con soporte.</p></div>
+      <button class="text-link green-link" id="supportWhatsApp">Contactar por WhatsApp →</button>
+    </div>
+  </div>
+</section>
 
-  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-mark">P</span><span>PiruNet <b>VPS</b></span></a><p>Conectividad y atención directa.</p><div class="footer-links"><a href="#planes">Tienda</a><a href="#descargas">Descargas</a><a href="#soporte">Soporte</a><a href="#referidos">Referidos</a></div><small>© 2026 PiruNet VPS. Todos los derechos reservados.</small></footer>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
+<section class="extra-section referral-section" id="referidos">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <span class="eyebrow blue">PROGRAMA DE REFERIDOS</span>
+      <h2>Recomendá PiruNet VPS.<br><span>Obtené tu cupón.</span></h2>
+      <p>Si alguien de tu familia o de tu círculo cercano compra PiruNet VPS gracias a tu recomendación, podés solicitar un cupón de descuento para vos.</p>
+    </div>
+    <div class="discount-banner">
+      <div><span class="eyebrow">PORCENTAJE DEL CUPÓN</span><strong>30%</strong><small>Sujeto a la verificación de la compra</small></div>
+      <div class="discount-side"><b>Así funciona el programa</b><p>El orden importa: primero la compra, después la solicitud.</p></div>
+    </div>
+    <h3 class="subheading">Así funciona el programa</h3>
+    <p class="section-lead">El orden importa: primero la compra, después la solicitud.</p>
+    <div class="steps-grid">
+      <article class="step-card"><span>PASO 01</span><h3>Recomendá el servicio</h3><p>Contale a esa persona sobre PiruNet VPS e indicále que puede consultar y comprar directamente por WhatsApp.</p><a class="text-link" href="https://wa.me/5493844546841?text=Hola%2C%20quiero%20consultar%20por%20PiruNet%20VPS.">Contactar por WhatsApp ↗</a></article>
+      <article class="step-card"><span>PASO 02</span><h3>Esperá la compra</h3><p>La persona debe completar efectivamente la compra. Si solo consulta o finalmente no compra, no corresponde entregar un cupón.</p></article>
+      <article class="step-card"><span>PASO 03</span><h3>Solicitá tu cupón</h3><p>Después de concretarse la compra, completá el formulario con el número de celular de la persona recomendada.</p></article>
+    </div>
+    <div class="referral-form-card">
+      <span class="eyebrow blue">SOLICITUD DE CUPÓN</span>
+      <h3>¿Ya se concretó la compra?</h3>
+      <p>Completá los datos para que podamos revisar tu recomendación.</p>
+      <label for="referralPhone">¿Cuál es el número de celular de la persona que recomendaste?</label>
+      <input id="referralPhone" type="tel" maxlength="30" placeholder="Ej.: 3764 123456">
+      <small>Ingresá el número de la persona que compró, no tu propio número.</small>
+      <label class="checkbox-label"><input type="checkbox" id="referralConfirm"><span>Confirmo que la persona recomendada ya concretó su compra de PiruNet VPS.</span></label>
+      <button class="button button-primary" id="referralSubmit">Continuar por WhatsApp ↗</button>
+      <p class="fine-print">WhatsApp se abrirá con el mensaje preparado. Revisalo y envialo para solicitar la verificación. El cupón no se genera automáticamente.</p>
+    </div>
+    <div class="warning-note">
+      <b>¡Importante! No solicites el cupón antes de tiempo.</b>
+      <p>Esperá hasta que la compra se haya concretado. La recomendación y la compra deberán verificarse antes de confirmar si corresponde el beneficio. El porcentaje vigente está sujeto a las condiciones del programa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="extra-section section-wrap legal-section" id="terminos">
+  <div class="section-heading"><span class="eyebrow blue">INFORMACIÓN LEGAL</span><h2>Términos y condiciones</h2></div>
+  <div class="legal-copy">
+    <p>Al realizar un pedido, el cliente declara haber seleccionado correctamente la duración y la cantidad de dispositivos. La prestación se gestiona una vez verificado el pago y la disponibilidad del servicio.</p>
+    <p>Los pedidos y renovaciones se coordinan manualmente por WhatsApp. Iniciar un pago o enviar un comprobante no implica que el servicio esté activado: la confirmación se comunica una vez realizada la verificación.</p>
+    <p>Los beneficios para revendedores y referidos se rigen por las condiciones informadas por PiruNet VPS y pueden requerir validación previa.</p>
+    <p>Para consultas, reclamos o solicitudes relacionadas con una compra, contactá al soporte oficial por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="extra-section section-wrap legal-section" id="privacidad">
+  <div class="section-heading"><span class="eyebrow blue">INFORMACIÓN LEGAL</span><h2>Privacidad</h2></div>
+  <div class="legal-copy">
+    <p>Los datos que ingreses en los formularios se utilizan para preparar tu consulta o pedido y abrir una conversación con PiruNet VPS por WhatsApp. Esta página estática no procesa pagos ni mantiene un historial de compras.</p>
+    <p>La información que compartas en WhatsApp será tratada para gestionar tu solicitud, verificar pagos, entregar o renovar cuentas y brindar soporte. Evitá enviar contraseñas personales o información que no sea necesaria.</p>
+    <p>Los pagos se realizan en la plataforma de Mercado Pago, que administra sus propios procesos y políticas de privacidad.</p>
+  </div>
+</section>
+
+<section class="extra-section section-wrap" id="comunidad"><div class="minor-anchor"><h2>Comunidad</h2><p>Próximamente compartiremos novedades de PiruNet VPS.</p></div></section>
+<section class="extra-section section-wrap" id="servidores"><div class="minor-anchor"><h2>Servidores</h2><p>Para consultas sobre disponibilidad y configuración, contactá con soporte.</p></div></section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
 </body>
 </html>
