@@ -246,13 +246,25 @@
       <article class="step-card"><span>PASO 02</span><h3>Esperá la compra</h3><p>La persona debe completar efectivamente su compra.</p></article>
       <article class="step-card"><span>PASO 03</span><h3>Solicitá tu cupón</h3><p>Después de concretarse la compra, solicitá la verificación.</p></article>
     </div>
+
     <div class="referral-form-card">
-      <span class="eyebrow blue">SOLICITUD DE CUPÓN</span><h3>¿Ya se concretó la compra?</h3>
+      <span class="eyebrow blue">SOLICITUD DE CUPÓN</span>
+      <h3>¿Ya se concretó la compra?</h3>
       <p>Completá los datos para revisar tu recomendación.</p>
-      <label for="referralPhone">Número de celular de la persona que recomendaste</label>
-      <input id="referralPhone" type="tel" placeholder="Ej.: 3764 123456">
-      <small>Ingresá el número de la persona que compró, no tu propio número.</small>
-      <label class="checkbox-label"><input type="checkbox" id="referralConfirm"><span>Confirmo que la persona recomendada ya concretó su compra.</span></label>
+
+      <label for="referralPhone">Mi número (cliente que solicita el cupón)</label>
+      <input id="referralPhone" type="tel" placeholder="Ej.: 3844 123456">
+
+      <label for="referralReferredPhone">Número del referido (persona invitada)</label>
+      <input id="referralReferredPhone" type="tel" placeholder="Ej.: 3844 654321">
+
+      <small>Ingresá el número de tu cliente y el de la persona que invitó.</small>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="referralConfirm">
+        <span>Confirmo que la persona referida ya concretó su compra.</span>
+      </label>
+
       <button class="button button-primary" id="referralSubmit">Continuar por WhatsApp ↗</button>
       <p class="fine-print">El cupón no se genera automáticamente. La compra debe verificarse.</p>
     </div>
