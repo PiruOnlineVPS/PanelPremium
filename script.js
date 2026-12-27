@@ -633,26 +633,28 @@
   // ==========================================
 
   $("#referralSubmit")?.addEventListener("click", () => {
-    const phone = $("#referralPhone")?.value.trim() || "";
-    const confirmed = $("#referralConfirm")?.checked || false;
+    const clientPhone = $("#referralPhone")?.value.trim() || "";
+    const referredPhone = $("#referralReferredPhone")?.value.trim() || "";
 
-    if (!phone) {
-      showToast("Ingresá tu número de teléfono.");
+    if (!clientPhone) {
+      showToast("Ingresá el número de tu cliente.");
       return;
     }
 
-    if (!confirmed) {
-      showToast("Confirmá que realizaste la compra.");
+    if (!referredPhone) {
+      showToast("Ingresá el número de la persona referida.");
       return;
     }
 
     const message = [
-      "Hola, PiruNet VPS. Quiero solicitar la verificación de mi referido.",
+      "Hola, PiruNet VPS. Quiero solicitar la validación de mi referido para obtener el beneficio del 30%.",
       "",
-      `📱 Mi teléfono: ${phone}`,
+      `📱 Mi número: ${clientPhone}`,
+      `👤 Número del referido: ${referredPhone}`,
       "",
-      "Solicito verificar la compra para acceder al beneficio correspondiente.",
-      "Quedo a la espera de la confirmación."
+      "Solicito verificar que la compra se haya realizado correctamente para recibir mi cupón de descuento.",
+      "",
+      "¡Gracias!"
     ].join("\n");
 
     window.open(
