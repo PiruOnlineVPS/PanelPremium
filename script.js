@@ -1,154 +1,188 @@
-// PIRUNET VPS — PRECIOS Y CARRITO
+const WHATSAPP = "5493844546841";
+const MP_LINK = "https://link.mercadopago.com.ar/pirunet";
 
 const prices = {
-  1: { 7: 3500, 15: 5000, 30: 6500, 60: 12000 },
-  2: { 7: 6000, 15: 9000, 30: 12000, 60: 22000 },
-  3: { 7: 8000, 15: 12000, 30: 16000, 60: 31000 },
-  4: { 7: 10000, 15: 15000, 30: 20000, 60: 40000 }
+  7:  {1:3500, 2:6000, 3:8000, 4:10000},
+  15: {1:5000, 2:9000, 3:12000, 4:15000},
+  30: {1:6500, 2:12000, 3:16000, 4:20000},
+  60: {1:12000, 2:22000, 3:31000, 4:40000}
 };
 
-const cart = [];
+let days = 7;
+let devices = 1;
+let cart = [];
 
-const money = amount =>
-  '$' + amount.toLocaleString('es-AR');
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("es-AR");
 
-const deviceSelect = document.getElementById('devices');
-const cards = document.querySelectorAll('.plan-card');
-const drawer = document.getElementById('cartDrawer');
-const backdrop = document.getElementById('drawerBackdrop');
+const wa = message =>
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+function updateSelected() {
+  $("#selectedLabel").textContent =
+    `${days} días · ${devices} ${devices === 1 ? "dispositivo" : "dispositivos"}`;
 
-function updatePrices() {
-  const devices = Number(deviceSelect.value);
-
-  cards.forEach(card => {
-    const days = Number(card.dataset.days);
-
-    card.querySelector('[data-price]').textContent =
-      money(prices[devices][days]);
-  });
+  $("#selectedPrice").textContent = money(prices[days][devices]);
 }
 
-deviceSelect.addEventListener('change', updatePrices);
+$("#durationChoices").addEventListener("click", e => {
+  const b = e.target.closest("[data-days]");
+  if (!b) return;
 
-function addToCart(days) {
-  const devices = Number(deviceSelect.value);
-  const price = prices[devices][days];
+  days = Number(b.dataset.days);
 
-  const existing = cart.find(item =>
-    item.days === days && item.devices === devices
-  );
+  $("#durationChoices")
+    .querySelectorAll(".choice")
+    .forEach(x => x.classList.toggle("active", x === b));
 
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({
-      days,
-      devices,
-      price,
-      quantity: 1
-    });
-  }
+  updateSelected();
+});
 
-  renderCart();
-  openCart();
-}
+$("#deviceChoices").addEventListener("click", e => {
+  const b = e.target.closest("[data-devices]");
+  if (!b) return;
+
+  devices = Number(b.dataset.devices);
+
+  $("#deviceChoices")
+    .querySelectorAll(".choice")
+    .forEach(x => x.classList.toggle("active", x === b));
+
+  updateSelected();
+});
 
 function renderCart() {
-  const itemsContainer = document.getElementById('cartItems');
+  $("#cartCount").textContent = cart.length;
 
-  const count = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
+  $("#cartPill").textContent =
+    `${cart.length} ${cart.length === 1 ? "producto" : "productos"}`;
 
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('cartTotal').textContent = money(total);
-
-  if (cart.length === 0) {
-    itemsContainer.innerHTML = `
-      <div class="cart-empty">
-        <span>🛒</span>
-        <b>Tu carrito está vacío</b>
-        <small>Agregá un plan para continuar.</small>
+  $("#cartItems").innerHTML = cart.length
+    ? cart.map((x, i) => `
+      <div class="cart-line">
+        <span>${x.days} días · ${x.devices} disp.</span>
+        <span>
+          ${money(x.price)}
+          <button data-remove="${i}" aria-label="Quitar">×</button>
+        </span>
       </div>
-    `;
+    `).join("")
+    : '<div class="empty-cart">Tu carrito está vacío.<br><small>Elegí un plan para comenzar.</small></div>';
 
-    document.getElementById('sendOrder').href = '#';
+  $("#cartTotal").textContent =
+    money(cart.reduce((s, x) => s + x.price, 0));
+
+  $("#checkoutBtn").disabled = !cart.length;
+}
+
+$("#addToCart").addEventListener("click", () => {
+  cart.push({
+    days,
+    devices,
+    price: prices[days][devices]
+  });
+
+  renderCart();
+  toast("Plan agregado al carrito.");
+});
+
+$("#cartItems").addEventListener("click", e => {
+  const b = e.target.closest("[data-remove]");
+  if (!b) return;
+
+  cart.splice(Number(b.dataset.remove), 1);
+  renderCart();
+});
+
+$("#checkoutBtn").addEventListener("click", () => {
+  if (!cart.length) return;
+
+  const total = cart.reduce((s, x) => s + x.price, 0);
+
+  const detail = cart.map(x =>
+    `${x.days} días / ${x.devices} dispositivo(s): ${money(x.price)}`
+  ).join("\n");
+
+  const msg =
+    `Hola, quiero continuar con la compra de PiruNet VPS.\n\n${detail}\n\nTotal: ${money(total)}\n\nYa voy a realizar el pago.`;
+
+  window.open(MP_LINK, "_blank", "noopener");
+
+  setTimeout(() => {
+    window.open(wa(msg), "_blank", "noopener");
+  }, 350);
+});
+
+$("#menu").addEventListener("click", e => {
+  if (e.target.closest("a")) {
+    $("#menu").classList.remove("open");
+    $(".menu-toggle").setAttribute("aria-expanded", "false");
+  }
+});
+
+$(".menu-toggle").addEventListener("click", () => {
+  const open = $("#menu").classList.toggle("open");
+
+  $(".menu-toggle").setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+});
+
+$(".cart-open").addEventListener("click", () => {
+  $("#cartPanel").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
+$("#resellerLink").href = wa(
+  "Hola, quiero recibir información para ser revendedor de PiruNet VPS."
+);
+
+$("#supportLink").href = wa(
+  "Hola, necesito ayuda con PiruNet VPS."
+);
+
+$("#recommendLink").href = wa(
+  "Hola, quiero conocer PiruNet VPS para contratar el servicio."
+);
+
+$("#referralForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const phone = $("#referredPhone").value.trim();
+
+  if (!$("#purchaseConfirmed").checked) {
+    toast("Confirmá que la compra ya se concretó.");
     return;
   }
 
-  itemsContainer.innerHTML = cart.map((item, index) => `
-    <div class="cart-row">
-      <div>
-        <strong>Plan de ${item.days} días</strong>
-        <small>
-          ${item.devices} ${item.devices === 1 ? 'dispositivo' : 'dispositivos'}
-          · Cantidad: ${item.quantity}
-        </small>
-        <button class="remove-item" type="button" data-remove="${index}">
-          Eliminar
-        </button>
-      </div>
-      <div class="cart-row-price">
-        ${money(item.price * item.quantity)}
-      </div>
-    </div>
-  `).join('');
+  if (phone.replace(/\D/g, "").length < 8) {
+    toast("Ingresá un número de celular válido.");
+    return;
+  }
 
-  itemsContainer.querySelectorAll('[data-remove]').forEach(button => {
-    button.addEventListener('click', () => {
-      cart.splice(Number(button.dataset.remove), 1);
-      renderCart();
-    });
-  });
+  const msg =
+    `Hola, quiero solicitar la verificación de un referido de PiruNet VPS.\n\nNúmero de celular de la persona recomendada: ${phone}\n\nConfirmo que la persona ya concretó su compra. Solicito que revisen si corresponde el cupón de descuento del 30%.`;
 
-  const orderLines = cart.map(item =>
-    `Plan ${item.days} días | ${item.devices} dispositivo(s) | Cantidad ${item.quantity} | ${money(item.price * item.quantity)}`
-  );
-
-  const message =
-    `Hola, quiero contratar PiruNet VPS:%0A` +
-    `${encodeURIComponent(orderLines.join('\n'))}` +
-    `%0ATotal: ${money(total)}.%0A` +
-    `Adjunto mi comprobante.`;
-
-  document.getElementById('sendOrder').href =
-    `https://wa.me/5493844546841?text=${message}`;
-}
-
-function openCart() {
-  drawer.classList.add('open');
-  backdrop.classList.add('show');
-  drawer.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeCart() {
-  drawer.classList.remove('open');
-  backdrop.classList.remove('show');
-  drawer.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-cards.forEach(card => {
-  card.querySelector('.add-cart').addEventListener('click', () => {
-    addToCart(Number(card.dataset.days));
-  });
+  window.open(wa(msg), "_blank", "noopener");
 });
 
-document.getElementById('openCart').addEventListener('click', openCart);
-document.getElementById('closeCart').addEventListener('click', closeCart);
-backdrop.addEventListener('click', closeCart);
+let toastTimer;
 
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeCart();
-});
+function toast(message) {
+  const t = $("#toast");
 
-updatePrices();
+  t.textContent = message;
+  t.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    t.classList.remove("show");
+  }, 2400);
+}
+
+updateSelected();
 renderCart();
